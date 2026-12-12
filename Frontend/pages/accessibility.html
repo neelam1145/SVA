@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Accessibility Statement for Science Vision Academy, Ambikapur — WCAG 2.1 AA target, tested public pages, pending manual assistive-technology verification, known limitations, and accessibility support contact.">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <title>Accessibility Statement - Science Vision Academy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../assets/logo.jpg" decoding="async" alt="Science Vision Academy Logo">
+                <span class="academy-name">Science Vision Academy</span>
+            </div>
+            <ul class="nav-menu" id="primary-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="student-login.html" class="login-btn">Login</a></li>
+            </ul>
+            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content" class="sva-legal-main">
+        <h1>Accessibility Statement</h1>
+        <p class="sva-legal-meta">
+            Target Standard: <strong>WCAG 2.1 Level AA</strong> &bull;
+            Last Reviewed: December 2026 &bull;
+            Current Status: <span class="sva-legal-badge">WCAG 2.1 AA Assessment in Progress</span>
+        </p>
+
+        <section class="sva-legal-card">
+            <h2>1. Commitment &amp; Conformance Status</h2>
+            <p>Science Vision Academy is committed to making its admissions information, study material storefront, public notices, and student/faculty portals usable by all students, parents, and staff, including people using assistive technologies.</p>
+            <p>We target <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong>. Our review includes automated browser and contrast checks. Manual keyboard, screen-reader, zoom, and portal workflow testing is still in progress.</p>
+        </section>
+
+        <section class="sva-legal-card">
+            <h2>2. Assessment Scope &amp; Automated Verification (December 2026)</h2>
+            <ul>
+                <li><strong>Public Pages Audited Automatically:</strong> Home (<code>/index.html</code>), Courses (<code>/pages/courses.html</code>), Contact &amp; Scholarship Registration (<code>/pages/contact.html</code>), Portal Login (<code>/pages/student-login.html</code>), Results (<code>/pages/results.html</code>), Privacy Policy (<code>/pages/privacy.html</code>), Terms &amp; Refund Policy (<code>/pages/terms.html</code>), and this Accessibility Statement.</li>
+                <li><strong>Checks Verified in Automated Chrome Runs:</strong> Text color contrast ratios (&ge; 4.5:1 normal text, &ge; 3.0:1 large text), responsive mobile navigation button &amp; Escape dismissal, zero horizontal overflow across <code>320px–1440px</code> viewports, keyboard hero tablist navigation, ARIA live status feedback on forms/toasts, and modal focus management.</li>
+            </ul>
+        </section>
+
+        <section class="sva-legal-card">
+            <h2>3. Pending Manual Verification Before Full AA Claim</h2>
+            <p>Before asserting full WCAG 2.1 AA conformance, our release checklist requires manual testing of:</p>
+            <ul>
+                <li>Full end-to-end keyboard navigation (Tab/Shift+Tab, Enter, Space, Escape) across all forms, checkout flows, and Reception/Student/Faculty/Admin portals.</li>
+                <li>Screen-reader announcements (NVDA / VoiceOver / TalkBack) for dynamic tables, attendance/marks reports, modal dialogs, and error summaries.</li>
+                <li>200% browser zoom and text-spacing reflow checks without clipped labels or overlapping controls.</li>
+            </ul>
+        </section>
+
+        <section class="sva-legal-card">
+            <h2>4. Known Limitations &amp; Accessible Alternatives</h2>
+            <ul>
+                <li><strong>Third-Party Payment Overlay (Razorpay):</strong> Online payment modals are served by Razorpay. Students and parents who prefer offline assistance can pay directly at the Ambikapur office desk or request phone support.</li>
+                <li><strong>Optional Interactive Google Map (Contact Page):</strong> Deferred behind opt-in consent; a direct plain link (<em>Open exact directions in Google Maps</em>) and full street address text are always available.</li>
+                <li><strong>PDF Downloads &amp; Receipts:</strong> Fee receipts, pickup slips, and study packs are available as PDFs. Contact the office if you need the information in a different format.</li>
+            </ul>
+        </section>
+
+        <section class="sva-legal-card">
+            <h2>5. Feedback &amp; Accessibility Help Contact</h2>
+            <p>If you encounter an accessibility barrier on any page or need help completing an enquiry, scholarship registration, fee payment, or portal action, please contact us:</p>
+            <ul>
+                <li><strong>Email:</strong> sciencevisionacademy@gmail.com (Subject: <em>Accessibility Help</em>)</li>
+                <li><strong>Phone / Reception Desk:</strong> 9669608490 &bull; 9399248499 (Daily, 7:00 AM – 9:00 PM)</li>
+                <li><strong>In Person:</strong> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur, Chhattisgarh - 497001</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Science Vision Academy. All rights reserved.</p>
+            <p><a href="privacy.html" style="color:#fdba74;">Privacy Policy</a> &bull; <a href="terms.html" style="color:#fdba74;">Terms &amp; Refund Policy</a> &bull; <a href="accessibility.html" style="color:#fdba74;">Accessibility</a> &bull; <button type="button" class="sva-cookie-prefs-btn" data-open-cookie-prefs>Cookie Preferences</button></p>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>

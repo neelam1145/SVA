@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Reports - Student Dashboard | Science Vision Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            display: flex;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 3px;
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header img {
+            width: 80px;
+            margin-bottom: 1rem;
+            background: white;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .student-info {
+            background: rgba(255,255,255,0.1);
+            margin: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .student-info i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 1rem;
+        }
+
+        .nav-menu li {
+            margin: 0.5rem 0;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #ff6b35;
+        }
+
+        .nav-menu i {
+            width: 24px;
+        }
+
+        .logout-btn {
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .top-bar h2 {
+            color: #0a2463;
+        }
+
+        .back-link {
+            color: #ff6b35;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: #f7f9fc;
+            color: #4a5568;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #ff6b35;
+            color: white;
+        }
+
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .summary-icon {
+            width: 60px;
+            height: 60px;
+            background: #fff8f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .summary-icon i {
+            font-size: 1.8rem;
+            color: #ff6b35;
+        }
+
+        .summary-details h3 {
+            font-size: 1.8rem;
+            color: #0a2463;
+        }
+
+        .summary-details p {
+            color: #4a5568;
+        }
+
+        /* Test Reports Container */
+        .test-reports-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 1rem;
+        }
+
+        .section-header h3 {
+            color: #0a2463;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .subject-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #eef2f6;
+            border-radius: 8px;
+            color: #0a2463;
+            font-weight: 500;
+        }
+
+        /* Test Table */
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .test-table th {
+            background: #0a2463;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .test-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .test-table tr:hover td {
+            background: #f7f9fc;
+        }
+
+        .score-high {
+            color: #4caf50;
+            font-weight: 700;
+        }
+
+        .score-medium {
+            color: #ff6b35;
+            font-weight: 700;
+        }
+
+        .score-low {
+            color: #f44336;
+            font-weight: 700;
+        }
+
+        .view-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .view-btn:hover {
+            background: #e54e2a;
+        }
+
+        /* Progress Bars */
+        .chart-container {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: #f7f9fc;
+            border-radius: 15px;
+        }
+
+        .chart-title {
+            color: #0a2463;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .subject-progress {
+            margin-bottom: 1.5rem;
+        }
+
+        .subject-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subject-label {
+            width: 100px;
+            font-weight: 600;
+            color: #0a2463;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 10px;
+            background: #eef2f6;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ff6b35;
+            border-radius: 5px;
+            width: 0%;
+        }
+
+        .subject-percent {
+            min-width: 50px;
+            text-align: right;
+            font-weight: 600;
+            color: #0a2463;
+        }
+
+        .download-report {
+            background: transparent;
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.3s;
+            margin-left: auto;
+        }
+
+        .download-report:hover {
+            background: #ff6b35;
+            color: white;
+        }
+
+        /* Insights Box */
+        .insights-box {
+            background: #fff8f5;
+            border-left: 4px solid #ff6b35;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .insights-title {
+            color: #0a2463;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .insights-list {
+            list-style: none;
+        }
+
+        .insights-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            color: #4a5568;
+        }
+
+        .insights-list i {
+            color: #ff6b35;
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -280px;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            .filter-tabs {
+                flex-direction: column;
+            }
+            .test-table {
+                font-size: 0.9rem;
+            }
+            .test-table th,
+            .test-table td {
+                padding: 0.8rem 0.5rem;
+            }
+        }
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+@media screen and (max-width: 480px) {
+    /* General Layout */
+    body {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .nav-menu li {
+        margin: 0.2rem;
+    }
+    
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Cards & Grids */
+    .stats-grid,
+    .summary-cards,
+    .info-cards,
+    .dashboard-grid,
+    .notice-grid,
+    .materials-grid,
+    .payment-options,
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 0.8rem;
+    }
+    
+    /* Tables */
+    .attendance-table,
+    .marks-table,
+    .students-table,
+    .fee-table,
+    .test-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .attendance-table th,
+    .attendance-table td,
+    .marks-table th,
+    .marks-table td,
+    .students-table th,
+    .students-table td,
+    .fee-table th,
+    .fee-table td,
+    .test-table th,
+    .test-table td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Forms */
+    .filter-section,
+    .doubt-form,
+    .payment-form,
+    .ask-doubt-section {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .filter-group,
+    .form-group {
+        width: 100%;
+    }
+    
+    .filter-group select,
+    .filter-group input,
+    .form-group select,
+    .form-group input,
+    .form-group textarea,
+    .search-box input,
+    .date-picker {
+        width: 100%;
+        padding: 0.6rem;
+    }
+    
+    /* Buttons */
+    .action-buttons,
+    .reply-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .save-btn,
+    .reset-btn,
+    .preview-btn,
+    .send-btn,
+    .cancel-btn,
+    .download-btn,
+    .export-btn,
+    .pay-btn,
+    .ask-btn,
+    .login-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Calendar */
+    .calendar-grid {
+        gap: 2px;
+    }
+    
+    .calendar-day {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    .weekday {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    /* Doubt Cards */
+    .doubt-card,
+    .notice-card,
+    .class-card,
+    .course-card,
+    .faculty-card,
+    .topper-card {
+        padding: 1rem;
+    }
+    
+    .doubt-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .student-badge {
+        width: 100%;
+    }
+    
+    .doubt-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    /* Timetable */
+    .timetable-grid {
+        grid-template-columns: 60px repeat(6, 1fr);
+        font-size: 0.7rem;
+    }
+    
+    .time-slot,
+    .grid-header,
+    .class-cell {
+        padding: 0.3rem;
+    }
+    
+    .class-cell .subject-name {
+        font-size: 0.7rem;
+    }
+    
+    .class-cell .class-name,
+    .class-cell .room-no {
+        font-size: 0.6rem;
+    }
+    
+    /* Faculty Info */
+    .faculty-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .faculty-avatar {
+        margin: 0 auto;
+    }
+    
+    .week-info {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    /* Student Info */
+    .student-info-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-btns {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    /* Progress Bars */
+    .subject-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .subject-label {
+        width: 100%;
+    }
+    
+    .progress-bar {
+        width: 100%;
+    }
+    
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .page-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Notice Board */
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .notice-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Fee Payment */
+    .payment-card {
+        padding: 1rem;
+    }
+    
+    .payment-card i {
+        font-size: 2rem;
+    }
+    
+    /* Test Reports */
+    .filter-tabs {
+        flex-direction: column;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Marks Input */
+    .marks-input {
+        width: 60px;
+    }
+    
+    /* Login Page */
+    .login-card {
+        padding: 1rem;
+    }
+    
+    .login-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+    }
+    
+    .demo-credentials {
+        padding: 1rem;
+    }
+    
+    /* Icons and Text */
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 360px) {
+    .nav-menu a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    
+    .stat-card {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .stat-details h3 {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="../../assets/logo.jpg" alt="Science Vision Academy">
+            <h3>Science Vision Academy</h3>
+            <p>Student Dashboard</p>
+        </div>
+        
+        <div class="student-info">
+            <i class="fas fa-user-circle"></i>
+            <h4>Loading...</h4>
+            <p>Reg No: —</p>
+            <p>Batch: —</p>
+        </div>
+        <ul class="nav-menu">
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="timetable.html">Time Table</a></li>
+    <li><a href="test-reports.html" class="active">Test Reports</a></li>
+    <li><a href="study-material.html">Study Material</a></li>
+    <li><a href="doubt-section.html">Doubt Section</a></li>
+    <li><a href="fee-payment.html">Fee Payment</a></li>
+    <li><a href="notice-board.html">Notice Board</a></li>
+    <li><a href="syllabus.html">Syllabus</a></li>
+    <li class="logout-btn"><a href="../student-login.html">Logout</a></li>
+</ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <h2>Test Reports</h2>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button type="button" class="filter-btn active">All Tests</button>
+            <button type="button" class="filter-btn">Physics</button>
+            <button type="button" class="filter-btn">Chemistry</button>
+            <button type="button" class="filter-btn">Mathematics</button>
+            <button type="button" class="filter-btn">Biology</button>
+            <button type="button" class="filter-btn">Mock Tests</button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards" aria-busy="true">
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="summary-details">
+                    <h3>—</h3>
+                    <p>Total Tests</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="summary-details">
+                    <h3>—</h3>
+                    <p>Average Score</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="summary-details">
+                    <h3>—</h3>
+                    <p>Highest Score</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-ranking-star"></i>
+                </div>
+                <div class="summary-details">
+                    <h3>—</h3>
+                    <p>Class Rank</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Reports Container -->
+        <div class="test-reports-container">
+            <div class="section-header">
+                <h3><i class="fas fa-history"></i> Recent Test History</h3>
+                <select class="subject-select">
+                    <option>All Subjects</option>
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Mathematics</option>
+                    <option>Biology</option>
+                </select>
+            </div>
+
+            <!-- Test Table -->
+            <table class="test-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Test Name</th>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Percentage</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody><tr><td colspan="6">Loading...</td></tr></tbody>
+            </table>
+
+            <!-- Performance Chart -->
+            <div class="chart-container">
+                <div class="chart-title">
+                    <i class="fas fa-chart-bar" style="color: #ff6b35;"></i>
+                    <h4>Subject-wise Performance</h4>
+                </div>
+                
+                <div class="subject-progress">
+                    <div class="subject-row">
+                        <span class="subject-label">Physics</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                        <span class="subject-percent">85%</span>
+                    </div>
+                </div>
+                
+                <div class="subject-progress">
+                    <div class="subject-row">
+                        <span class="subject-label">Chemistry</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 88%;"></div>
+                        </div>
+                        <span class="subject-percent">88%</span>
+                    </div>
+                </div>
+                
+                <div class="subject-progress">
+                    <div class="subject-row">
+                        <span class="subject-label">Mathematics</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 82%;"></div>
+                        </div>
+                        <span class="subject-percent">82%</span>
+                    </div>
+                </div>
+                
+                <div class="subject-progress">
+                    <div class="subject-row">
+                        <span class="subject-label">Biology</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 79%;"></div>
+                        </div>
+                        <span class="subject-percent">79%</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; margin-top: 2rem;">
+                    <button type="button" class="download-report">
+                        <i class="fas fa-download"></i> Download Full Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Performance Insights -->
+            <div class="insights-box">
+                <div class="insights-title">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Performance Insights</h4>
+                </div>
+                <ul class="insights-list">
+                    <li><i class="fas fa-circle"></i> You're performing best in <strong>Chemistry (88%)</strong></li>
+                    <li><i class="fas fa-circle"></i> Need improvement in <strong>Biology (79%)</strong></li>
+                    <li><i class="fas fa-circle"></i> Your rank has improved by 2 positions this month</li>
+                    <li><i class="fas fa-circle"></i> Next test: Physics on March 15</li>
+                    <li><i class="fas fa-circle"></i> Practice more numerical problems in Mathematics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/portal.js"></script>
+</body>
+</html>

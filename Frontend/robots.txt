@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /pages/dashboard/
+Disallow: /pages/faculty-dashboard/
+Disallow: /pages/admin-dashboard/
+Disallow: /reception/
+Disallow: /api/
+
+Sitemap: https://sciencevisionacademy.in/sitemap.xml

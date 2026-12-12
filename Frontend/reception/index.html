@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Reception &amp; Admin Control Desk — Science Vision Academy</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="./reception.css">
+    <link rel="stylesheet" href="/css/account-security.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="deskSidebar" class="sidebar" aria-label="Reception Desk Navigation">
+      <div class="sidebar-brand">
+        <img src="../assets/logo.jpg" alt="Science Vision Academy">
+        <div>
+          <h2>Science Vision</h2>
+          <span>Reception &amp; Control Desk</span>
+        </div>
+      </div>
+
+      <div class="staff-card">
+        <div class="staff-card-top">
+          <h3 id="staffName">Loading...</h3>
+          <span id="staffRoleBadge" class="role-pill">DESK</span>
+        </div>
+        <p id="staffRegNo">ID: —</p>
+      </div>
+
+      <ul class="nav-list">
+        <li><button type="button" class="nav-btn active" data-tab="desk"><i class="fas fa-tachometer-alt" aria-hidden="true"></i> Today's Desk</button></li>
+        <li><button type="button" class="nav-btn" data-tab="accounts"><i class="fas fa-user-lock" aria-hidden="true"></i> Login &amp; Account Control</button></li>
+        <li><button type="button" class="nav-btn" data-tab="gate"><i class="fas fa-door-open" aria-hidden="true"></i> Gate Entry Register</button></li>
+        <li><button type="button" class="nav-btn" data-tab="admissions"><i class="fas fa-user-graduate" aria-hidden="true"></i> Admissions &amp; Enquiries</button></li>
+        <li><button type="button" class="nav-btn" data-tab="fees"><i class="fas fa-rupee-sign" aria-hidden="true"></i> Fee Counter &amp; Receipts</button></li>
+        <li><button type="button" class="nav-btn" data-tab="academics"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Timetable, Notices &amp; Courses</button></li>
+        <li class="nav-divider"></li>
+        <li id="adminPortalNavItem" class="hidden"><a href="../pages/admin-dashboard/index.html" class="nav-btn"><i class="fas fa-user-shield" aria-hidden="true"></i> Legacy Admin View</a></li>
+        <li><a href="../index.html" class="nav-btn"><i class="fas fa-globe" aria-hidden="true"></i> Public Website</a></li>
+        <li><button type="button" id="openChangePassBtn" class="nav-btn"><i class="fas fa-key" aria-hidden="true"></i> Change My Password</button></li>
+        <li><button type="button" id="logoutBtn" class="nav-btn"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sign Out</button></li>
+      </ul>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+          </button>
+          <div class="topbar-title">
+            <h1 id="activeTabTitle">Today's Desk</h1>
+            <p>Live SQLite campus operations • Press <kbd>/</kbd> to jump to search</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="refreshAllBtn" class="btn btn-outline btn-sm">
+            <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <div id="mustChangeBanner" class="alert-warn hidden" role="alert">
+          <div>
+            <strong>Security Notice:</strong> You are signed in with a temporary password. Please update your password now.
+          </div>
+          <button type="button" id="bannerChangePassBtn" class="btn btn-navy btn-sm">Update Password</button>
+        </div>
+
+        <!-- TAB 1: TODAY'S DESK -->
+        <section id="tab-desk" class="tab-panel">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Checked-In Today</div>
+              <div class="kpi-value" id="kpiCheckedIn">0</div>
+              <div class="kpi-sub"><span id="kpiInsideNow">0</span> currently inside campus</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Portal Logins Today</div>
+              <div class="kpi-value" id="kpiLoginsToday">0</div>
+              <div class="kpi-sub"><span id="kpiFailedToday">0</span> failed / blocked attempts</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pending Fee Dues</div>
+              <div class="kpi-value" id="kpiPendingFees">₹0</div>
+              <div class="kpi-sub"><span id="kpiPendingCount">0</span> unpaid installments</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">New Enquiries</div>
+              <div class="kpi-value" id="kpiNewEnquiries">0</div>
+              <div class="kpi-sub"><span id="kpiTotalEnquiries">0</span> total enquiries</div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-bolt" aria-hidden="true"></i> Fast Reg-No Check-In</h2>
+              </div>
+              <form id="quickCheckInForm" class="form-grid">
+                <div class="form-field">
+                  <label for="quickRegNo">Student / Faculty ID</label>
+                  <input type="text" id="quickRegNo" class="form-control" placeholder="e.g. SVA2026001 or FAC001" required>
+                </div>
+                <div class="form-field">
+                  <label for="quickPurpose">Purpose (optional)</label>
+                  <input type="text" id="quickPurpose" class="form-control" placeholder="Regular class / Doubt clinic">
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Check In
+                  </button>
+                </div>
+              </form>
+
+              <div class="panel-header" style="margin-top:18px;">
+                <h3><i class="fas fa-users" aria-hidden="true"></i> Currently Inside Campus</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Type</th>
+                      <th>Check-In</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="deskInsideBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-shield-alt" aria-hidden="true"></i> Recent Login &amp; Security Alerts</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>ID / User</th>
+                      <th>Event</th>
+                      <th>Role</th>
+                    </tr>
+                  </thead>
+                  <tbody id="deskSecurityBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LOGIN & ACCOUNT CONTROL -->
+        <section id="tab-accounts" class="tab-panel hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-user-plus" aria-hidden="true"></i> Provision Account</h2>
+              <span class="badge badge-info" id="provisionScopeHint">Student accounts</span>
+            </div>
+            <form id="provisionUserForm" class="form-grid">
+              <div>
+                <label for="provRegNo" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Reg / Emp ID *</label>
+                <input type="text" id="provRegNo" class="form-control" placeholder="e.g. SVA2026020" required>
+              </div>
+              <div>
+                <label for="provName" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Full Name *</label>
+                <input type="text" id="provName" class="form-control" placeholder="Student / Staff Name" required>
+              </div>
+              <div>
+                <label for="provEmail" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Email</label>
+                <input type="email" id="provEmail" class="form-control" placeholder="name@example.com">
+              </div>
+              <div>
+                <label for="provPhone" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Phone</label>
+                <input type="tel" id="provPhone" class="form-control" placeholder="10-digit mobile">
+              </div>
+              <div>
+                <label for="provRole" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Role *</label>
+                <select id="provRole" class="form-control">
+                  <option value="student">Student</option>
+                  <option value="faculty" data-admin-only="true">Faculty</option>
+                  <option value="reception" data-admin-only="true">Reception</option>
+                  <option value="admin" data-admin-only="true">Admin</option>
+                </select>
+              </div>
+              <div>
+                <label for="provBatch" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Batch / Class</label>
+                <input type="text" id="provBatch" class="form-control" placeholder="12th Science (PCM)">
+              </div>
+              <div>
+                <label for="provPassword" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Temp Password (auto if blank)</label>
+                <input type="text" id="provPassword" class="form-control" placeholder="Auto-generated secure code" minlength="12">
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-users-cog" aria-hidden="true"></i> Portal Accounts &amp; Access Control</h2>
+              <span id="usersCountLabel" class="badge badge-muted">0 accounts</span>
+            </div>
+            <div class="filter-bar">
+              <input type="search" id="userSearchInput" class="form-control search-input" placeholder="Search by name, Reg No, email or phone...">
+              <select id="userRoleFilter" class="form-control">
+                <option value="all">All Roles</option>
+                <option value="student">Students</option>
+                <option value="faculty">Faculty</option>
+                <option value="reception">Reception</option>
+                <option value="admin">Admin</option>
+              </select>
+              <select id="userStatusFilter" class="form-control">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="disabled">Blocked / Disabled</option>
+              </select>
+              <button type="button" id="applyUserFilterBtn" class="btn btn-navy btn-sm">Filter</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name &amp; Contact</th>
+                    <th>Role</th>
+                    <th>Batch / Subject</th>
+                    <th>Last Login</th>
+                    <th>Dues</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-history" aria-hidden="true"></i> Login &amp; Security Audit Log</h2>
+            </div>
+            <div class="filter-bar">
+              <input type="search" id="auditSearchInput" class="form-control search-input" placeholder="Filter audit log by ID, identifier, or name...">
+              <select id="auditEventFilter" class="form-control">
+                <option value="all">All Events</option>
+                <option value="login_success">Login Success</option>
+                <option value="login_failed">Login Failed</option>
+                <option value="login_blocked">Blocked Attempt</option>
+                <option value="force_logout">Force Logout</option>
+                <option value="password_reset">Password Reset</option>
+                <option value="account_toggled">Account Toggled</option>
+                <option value="logout">Logout</option>
+              </select>
+              <input type="date" id="auditDateFilter" class="form-control">
+              <button type="button" id="applyAuditFilterBtn" class="btn btn-outline btn-sm">Apply</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Identifier / User</th>
+                    <th>Role</th>
+                    <th>Event</th>
+                    <th>Actor</th>
+                    <th>IP Address</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: GATE ENTRY REGISTER -->
+        <section id="tab-gate" class="tab-panel hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-clipboard-check" aria-hidden="true"></i> Check-In Member or Walk-In Visitor</h2>
+            </div>
+            <form id="gateCheckInForm" class="form-grid">
+              <div>
+                <label for="gateRegNo" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Reg / Emp ID (if member)</label>
+                <input type="text" id="gateRegNo" class="form-control" placeholder="Leave blank for visitor">
+              </div>
+              <div>
+                <label for="gateVisitorName" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Visitor Name (if walk-in)</label>
+                <input type="text" id="gateVisitorName" class="form-control" placeholder="Parent / Visitor name">
+              </div>
+              <div>
+                <label for="gatePhone" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Phone</label>
+                <input type="tel" id="gatePhone" class="form-control" placeholder="Mobile number">
+              </div>
+              <div>
+                <label for="gateType" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Entry Type</label>
+                <select id="gateType" class="form-control">
+                  <option value="visitor">Visitor / Parent</option>
+                  <option value="student">Student</option>
+                  <option value="faculty">Faculty</option>
+                </select>
+              </div>
+              <div>
+                <label for="gatePurpose" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Purpose</label>
+                <input type="text" id="gatePurpose" class="form-control" placeholder="Counselling / Fee Desk / Class">
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Record Check-In</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-list-alt" aria-hidden="true"></i> Campus Entry Register</h2>
+              <button type="button" id="exportGateCsvBtn" class="btn btn-outline btn-sm">
+                <i class="fas fa-file-csv" aria-hidden="true"></i> Export CSV
+              </button>
+            </div>
+            <div class="filter-bar">
+              <input type="search" id="gateSearchInput" class="form-control search-input" placeholder="Search name, Reg No, phone, batch...">
+              <select id="gateTypeFilter" class="form-control">
+                <option value="all">All Types</option>
+                <option value="student">Students</option>
+                <option value="faculty">Faculty</option>
+                <option value="visitor">Visitors</option>
+              </select>
+              <input type="date" id="gateDateFilter" class="form-control">
+              <label class="checkbox-row" style="margin:0;">
+                <input type="checkbox" id="gateOpenOnlyFilter">
+                <span>Inside Only</span>
+              </label>
+              <button type="button" id="applyGateFilterBtn" class="btn btn-navy btn-sm">Filter</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name &amp; ID</th>
+                    <th>Type</th>
+                    <th>Batch / Purpose</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Logged By</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="gateTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: ADMISSIONS & ENQUIRIES -->
+        <section id="tab-admissions" class="tab-panel hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-phone-volume" aria-hidden="true"></i> Log Walk-In / Phone Enquiry</h2>
+            </div>
+            <form id="walkInEnquiryForm" class="form-grid">
+              <div>
+                <label for="enqFirstName" style="font-size:0.78rem;font-weight:600;color:#0a2463;">First Name *</label>
+                <input type="text" id="enqFirstName" class="form-control" required>
+              </div>
+              <div>
+                <label for="enqLastName" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Last Name</label>
+                <input type="text" id="enqLastName" class="form-control">
+              </div>
+              <div>
+                <label for="enqEmail" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Email *</label>
+                <input type="email" id="enqEmail" class="form-control" required>
+              </div>
+              <div>
+                <label for="enqPhone" style="font-size:0.78rem;font-weight:600;color:#0a2463;">10-Digit Phone *</label>
+                <input type="tel" id="enqPhone" class="form-control" pattern="[0-9]{10}" required>
+              </div>
+              <div>
+                <label for="enqCourse" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Course / Batch Interest *</label>
+                <input type="text" id="enqCourse" class="form-control" placeholder="12th Science (PCM)" required>
+              </div>
+              <div>
+                <label for="enqMessage" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Desk Notes *</label>
+                <input type="text" id="enqMessage" class="form-control" placeholder="Visited campus for demo class" required>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Save Enquiry</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-envelope-open-text" aria-hidden="true"></i> Admissions &amp; Enquiries Pipeline</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Prospect</th>
+                    <th>Course</th>
+                    <th>Contact</th>
+                    <th>Notes</th>
+                    <th>Status</th>
+                    <th>Convert</th>
+                  </tr>
+                </thead>
+                <tbody id="enquiriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-award" aria-hidden="true"></i> Scholarship Screening Registrations</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll Number</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>School</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="scholarshipsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: FEE COUNTER & RECEIPTS -->
+        <section id="tab-fees" class="tab-panel hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-calendar-plus" aria-hidden="true"></i> Schedule Student Fee Installment</h2>
+            </div>
+            <form id="scheduleFeeForm" class="form-grid">
+              <div>
+                <label for="feeStudentSelect" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Student *</label>
+                <select id="feeStudentSelect" class="form-control" required></select>
+              </div>
+              <div>
+                <label for="feeInstallmentNo" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Installment # *</label>
+                <input type="number" id="feeInstallmentNo" class="form-control" min="1" value="1" required>
+              </div>
+              <div>
+                <label for="feeLabel" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Label *</label>
+                <input type="text" id="feeLabel" class="form-control" placeholder="e.g. 2nd Installment" required>
+              </div>
+              <div>
+                <label for="feeAmount" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Amount (INR) *</label>
+                <input type="number" id="feeAmount" class="form-control" min="1" required>
+              </div>
+              <div>
+                <label for="feeDueDate" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Due Date *</label>
+                <input type="date" id="feeDueDate" class="form-control" required>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-navy" style="width:100%;">Schedule Fee</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-cash-register" aria-hidden="true"></i> Fee Ledger &amp; Counter Collection</h2>
+            </div>
+            <div class="filter-bar">
+              <input type="search" id="feeSearchInput" class="form-control search-input" placeholder="Search by student name, Reg No, receipt no...">
+              <select id="feeStatusFilter" class="form-control">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="overdue">Overdue</option>
+                <option value="paid">Paid</option>
+              </select>
+              <button type="button" id="applyFeeFilterBtn" class="btn btn-navy btn-sm">Filter</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Installment</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Receipt / Method</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="feesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: ACADEMICS, TIMETABLE & NOTICES -->
+        <section id="tab-academics" class="tab-panel hidden">
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-bullhorn" aria-hidden="true"></i> Publish Official Notice</h2>
+              </div>
+              <form id="publishNoticeForm" class="form-grid">
+                <div>
+                  <label for="noticeTitle" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Title *</label>
+                  <input type="text" id="noticeTitle" class="form-control" required>
+                </div>
+                <div>
+                  <label for="noticeCategory" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Category</label>
+                  <select id="noticeCategory" class="form-control">
+                    <option value="general">General</option>
+                    <option value="exam">Exam</option>
+                    <option value="fee">Fee</option>
+                    <option value="batch">Batch</option>
+                    <option value="holiday">Holiday</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="noticePriority" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Priority</label>
+                  <select id="noticePriority" class="form-control">
+                    <option value="normal">Normal</option>
+                    <option value="important">Important</option>
+                    <option value="urgent">Urgent</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="noticeTarget" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Audience</label>
+                  <select id="noticeTarget" class="form-control">
+                    <option value="all">All</option>
+                    <option value="student">Students Only</option>
+                    <option value="faculty">Faculty Only</option>
+                  </select>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <label for="noticeBody" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Message *</label>
+                  <textarea id="noticeBody" class="form-control" rows="2" required></textarea>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary">Publish Notice</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2><i class="fas fa-calendar-check" aria-hidden="true"></i> Add Calendar Event</h2>
+              </div>
+              <form id="addCalendarForm" class="form-grid">
+                <div>
+                  <label for="calTitle" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Event Title *</label>
+                  <input type="text" id="calTitle" class="form-control" required>
+                </div>
+                <div>
+                  <label for="calDate" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Date *</label>
+                  <input type="date" id="calDate" class="form-control" required>
+                </div>
+                <div>
+                  <label for="calType" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Type</label>
+                  <select id="calType" class="form-control">
+                    <option value="exam">Exam</option>
+                    <option value="holiday">Holiday</option>
+                    <option value="batch">Batch</option>
+                    <option value="scholarship">Scholarship</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="calBatch" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Batch</label>
+                  <input type="text" id="calBatch" class="form-control" value="all">
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <label for="calDesc" style="font-size:0.78rem;font-weight:600;color:#0a2463;">Description</label>
+                  <input type="text" id="calDesc" class="form-control" placeholder="Details / timing">
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-navy">Add Event</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-clock" aria-hidden="true"></i> Timetable Manager</h2>
+            </div>
+            <form id="addTimetableForm" class="form-grid" style="margin-bottom:16px;">
+              <input type="text" id="ttBatch" class="form-control" placeholder="Batch (e.g. 12th Science (PCM)) *" required>
+              <select id="ttDay" class="form-control">
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+              </select>
+              <input type="text" id="ttStart" class="form-control" placeholder="Start (e.g. 10:00 AM) *" required>
+              <input type="text" id="ttEnd" class="form-control" placeholder="End (e.g. 11:00 AM) *" required>
+              <input type="text" id="ttSubject" class="form-control" placeholder="Subject *" required>
+              <input type="text" id="ttFaculty" class="form-control" placeholder="Faculty Name *" required>
+              <input type="text" id="ttRoom" class="form-control" placeholder="Room *" required>
+              <button type="submit" class="btn btn-primary">Add Slot</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Batch</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Subject</th>
+                    <th>Faculty</th>
+                    <th>Room</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="timetableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-calendar-day" aria-hidden="true"></i> Scheduled Calendar Events</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Batch</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="calendarBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-list" aria-hidden="true"></i> Published Notices</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Published</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Audience</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody id="noticesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2><i class="fas fa-book-open" aria-hidden="true"></i> Courses &amp; Annual Fee Catalog</h2>
+              <span id="courseAdminNote" class="badge badge-muted">Read-only for reception</span>
+            </div>
+            <form id="addCourseForm" class="form-grid hidden" style="margin-bottom:16px;">
+              <input type="text" id="courseSlug" class="form-control" placeholder="Unique slug *" required>
+              <input type="text" id="courseTitle" class="form-control" placeholder="Course Title *" required>
+              <select id="courseCategory" class="form-control">
+                <option value="school">School (Class 6–12)</option>
+                <option value="competitive">Competitive</option>
+              </select>
+              <input type="text" id="courseTiming" class="form-control" placeholder="Batch Timing *" required>
+              <input type="number" id="courseFee" class="form-control" placeholder="Annual Fee (INR) *" min="0" required>
+              <input type="text" id="courseDuration" class="form-control" placeholder="Duration *" required>
+              <input type="text" id="courseDesc" class="form-control" placeholder="Description">
+              <button type="submit" class="btn btn-navy">Create Course</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Slug</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Timing</th>
+                    <th>Fee</th>
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="coursesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Dialog Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Dialog</h3>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/js/account-security.js"></script>
+    <script type="module" src="./reception.js"></script>
+</body>
+</html>

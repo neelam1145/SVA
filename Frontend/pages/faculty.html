@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet the experienced Physics, Chemistry, Mathematics, and Biology faculty at Science Vision Academy, Ambikapur.">
+    <meta property="og:title" content="Our Faculty - Science Vision Academy">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <title>Our Faculty - Science Vision Academy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== FACULTY PAGE SPECIFIC STYLES ===== */
+        
+        /* Page Header - Matching other pages */
+        .page-header {
+            background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .orange-accent {
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Faculty Grid Section */
+        .faculty-section {
+            padding: 5rem 5%;
+            background: #f7f9fc;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #0a2463;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section-title span {
+            color: #ff6b35;
+            border-bottom: 3px solid #ff6b35;
+            padding-bottom: 5px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Exactly 2 columns for 4 faculty */
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faculty-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+            border: 1px solid #eef2f6;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(10,36,99,0.15);
+        }
+        
+        .faculty-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .faculty-image i {
+            font-size: 6rem;
+            color: white;
+            opacity: 0.9;
+        }
+        
+        /* For when actual photos are added */
+        .faculty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+        
+        .faculty-info {
+            padding: 2rem;
+        }
+        
+        .faculty-info h3 {
+            font-size: 1.8rem;
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faculty-subject {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 0.4rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .faculty-qualification {
+            color: #4a5568;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faculty-experience {
+            color: #0a2463;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .faculty-bio {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .faculty-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .faculty-social a {
+            width: 35px;
+            height: 35px;
+            background: #f0f4fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a2463;
+            transition: all 0.3s;
+        }
+        
+        .faculty-social a:hover {
+            background: #ff6b35;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Message from Directors */
+        .director-message {
+            padding: 4rem 5%;
+            background: white;
+        }
+        
+        .message-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: center;
+        }
+        
+        .director-image {
+            text-align: center;
+        }
+        
+        .director-image i {
+            font-size: 8rem;
+            color: #0a2463;
+            background: #f7f9fc;
+            padding: 2rem;
+            border-radius: 50%;
+            border: 4px solid #ff6b35;
+        }
+        
+        .message-content h3 {
+            font-size: 2rem;
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .message-content h4 {
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        
+        .message-content p {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+        
+        .message-signature {
+            margin-top: 2rem;
+            font-weight: 700;
+            color: #0a2463;
+            font-size: 1.2rem;
+        }
+        
+        /* Why Our Faculty Section */
+        .faculty-features {
+            padding: 4rem 5%;
+            background: #f7f9fc;
+        }
+        
+        .features-grid-small {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .feature-mini {
+            text-align: center;
+        }
+        
+        .feature-mini i {
+            font-size: 2rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-mini h5 {
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-mini p {
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section h2 span {
+            color: #ff6b35;
+        }
+        
+        .cta-section .btn {
+            background: #ff6b35;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .cta-section .btn:hover {
+            background: white;
+            color: #0a2463;
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .faculty-grid {
+                grid-template-columns: 1fr; /* Stack on mobile */
+            }
+            
+            .message-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .features-grid-small {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Mobile Responsive Fixes */
+        @media screen and (max-width: 480px) {
+            .nav-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0.5rem;
+            }
+            
+            .nav-menu li {
+                margin: 0.2rem;
+            }
+            
+            .nav-menu a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .faculty-card {
+                margin: 0 1rem;
+            }
+            
+            .features-grid-small {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Navigation - Same as Homepage -->
+    <div class="notification-bar">
+        <div class="notification-content">
+            <span><i class="fas fa-bullhorn" aria-hidden="true"></i> 2026–27 Admissions Open (Class 6–12 &amp; Entrances) &bull; Free Demo: <a href="tel:9669608490">9669608490</a></span>
+        </div>
+    </div>
+    <div class="sva-utility-bar">
+        <div class="sva-utility-links">
+            <a href="student-login.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+            <a href="tel:9669608490"><i class="fas fa-phone-alt"></i> 9669608490</a>
+        </div>
+        <a href="contact.html" class="sva-utility-loc"><i class="fas fa-map-marker-alt"></i> Gandhinagar, Ambikapur</a>
+    </div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../assets/logo.jpg" decoding="async" alt="Science Vision Academy Logo">
+                <span class="academy-name">Science Vision Academy</span>
+            </div>
+            <ul class="nav-menu" id="primary-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <a href="about.html" class="nav-dropdown-toggle">About <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="about.html">About Academy</a></li>
+                        <li><a href="faculty.html">Our Faculty</a></li>
+                        <li><a href="gallery.html">Campus Gallery</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="courses.html" class="nav-dropdown-toggle">Courses <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="courses.html#school-courses">Class 6–12 Science</a></li>
+                        <li><a href="courses.html#competitive-courses">CUET, PAT, PET, PPT, PPHT</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="../index.html#study-resources" class="nav-dropdown-toggle">Resources <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/api/public/resources/physics-notes.pdf" download>Free PDF Notes</a></li>
+                        <li><a href="/api/public/resources/question-papers.pdf" download>Practice Papers</a></li>
+                        <li><a href="/api/public/resources/formula-sheet.pdf" download>Formula Sheets</a></li>
+                        <li><a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer">YouTube Lectures</a></li>
+                    </ul>
+                </li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="student-login.html" class="login-btn">Login</a></li>
+            </ul>
+            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>Our Expert Faculty</h1>
+            <div class="orange-accent"></div>
+            <p>Learn from the best - Experienced teachers dedicated to your success</p>
+        </section>
+
+        <!-- Faculty Grid - 4 Members (UPDATED WITH REAL FACULTY) -->
+        <section class="faculty-section">
+            <h2 class="section-title">Meet Our <span>Teaching Team</span></h2>
+            <p class="section-subtitle">Four dedicated educators committed to your success</p>
+            
+            <div class="faculty-grid">
+                <!-- Faculty 1: Mr. Bhupesh Kumar Sahu - Mathematics & Physics -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="../assets/faculty/bhupesh-sahu.jpg" loading="lazy" decoding="async" alt="Mr. Bhupesh Kumar Sahu">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Mr. Bhupesh Kumar Sahu</h3>
+                        <span class="faculty-subject">Mathematics & Physics</span>
+                        <p class="faculty-qualification">B.Tech & M.Sc (Mathematics)</p>
+                        <p class="faculty-experience"><i class="fas fa-clock" style="color: #ff6b35;"></i> 7+ Years Experience</p>
+                        <p class="faculty-bio">Expert in making complex mathematical and physics concepts easy to understand. Specializes in problem-solving techniques for competitive exams.</p>
+                        <div class="faculty-social">
+                            <a href="mailto:sciencevisionacademy@gmail.com?subject=Inquiry%20for%20Mr.%20Bhupesh%20Kumar%20Sahu" title="Email Faculty"><i class="fas fa-envelope"></i></a>
+                            <a href="tel:9165425161" title="Call Faculty Desk"><i class="fas fa-phone"></i></a>
+                            <a href="contact.html" title="Schedule Counselling"><i class="fas fa-calendar-check"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty 2: Mr. Ravindra Kumar Sahu - Chemistry -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="../assets/faculty/ravindra-sahu.jpg" loading="lazy" decoding="async" alt="Mr. Ravindra Kumar Sahu">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Mr. Ravindra Kumar Sahu</h3>
+                        <span class="faculty-subject">Chemistry</span>
+                        <p class="faculty-qualification">M.Sc (Chemistry)</p>
+                        <p class="faculty-experience"><i class="fas fa-clock" style="color: #ff6b35;"></i> 9+ Years Experience</p>
+                        <p class="faculty-bio">Expert in making chemistry easy through innovative teaching methods. Specializes in organic, inorganic, and physical chemistry.</p>
+                        <div class="faculty-social">
+                            <a href="mailto:sciencevisionacademy@gmail.com?subject=Inquiry%20for%20Mr.%20Ravindra%20Kumar%20Sahu" title="Email Faculty"><i class="fas fa-envelope"></i></a>
+                            <a href="tel:9165425161" title="Call Faculty Desk"><i class="fas fa-phone"></i></a>
+                            <a href="contact.html" title="Schedule Counselling"><i class="fas fa-calendar-check"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty 3: Mr. Ritesh Paul - Chemistry -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="../assets/faculty/ritesh-paul.jpg" loading="lazy" decoding="async" alt="Mr. Ritesh Paul">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Mr. Ritesh Paul</h3>
+                        <span class="faculty-subject">Chemistry</span>
+                        <p class="faculty-qualification">M.Sc (Chemistry)</p>
+                        <p class="faculty-experience"><i class="fas fa-clock" style="color: #ff6b35;"></i> 7+ Years Experience</p>
+                        <p class="faculty-bio">Passionate about teaching chemistry with real-life examples. Focuses on building strong conceptual foundations and exam-oriented preparation.</p>
+                        <div class="faculty-social">
+                            <a href="mailto:sciencevisionacademy@gmail.com?subject=Inquiry%20for%20Mr.%20Ritesh%20Paul" title="Email Faculty"><i class="fas fa-envelope"></i></a>
+                            <a href="tel:9165425161" title="Call Faculty Desk"><i class="fas fa-phone"></i></a>
+                            <a href="contact.html" title="Schedule Counselling"><i class="fas fa-calendar-check"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty 4: Ms. Priya Singh Rajput - Biology -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="../assets/faculty/priya-rajput.jpg" loading="lazy" decoding="async" alt="Ms. Priya Singh Rajput">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Ms. Priya Singh Rajput</h3>
+                        <span class="faculty-subject">Science & Biology</span>
+                        <p class="faculty-qualification">M.Sc (Zoology)</p>
+                        <p class="faculty-experience"><i class="fas fa-clock" style="color: #ff6b35;"></i> 6+ Years Experience</p>
+                        <p class="faculty-bio">Expert in human physiology, genetics, and environmental science. Makes biology interesting with real-world examples and interactive diagrams.</p>
+                        <div class="faculty-social">
+                            <a href="mailto:sciencevisionacademy@gmail.com?subject=Inquiry%20for%20Ms.%20Priya%20Singh%20Rajput" title="Email Faculty"><i class="fas fa-envelope"></i></a>
+                            <a href="tel:9165425161" title="Call Faculty Desk"><i class="fas fa-phone"></i></a>
+                            <a href="contact.html" title="Schedule Counselling"><i class="fas fa-calendar-check"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message from Directors (UPDATED) -->
+        <section class="director-message">
+            <div class="message-container">
+                <div class="director-image">
+                    <i class="fas fa-chalkboard-user"></i>
+                </div>
+                <div class="message-content">
+                    <h3>Message from Our Directors</h3>
+                    <h4>Mr. Ravindra Kumar Sahu & Mr. Bhupesh Kumar Sahu</h4>
+                    <p>"Our faculty is our greatest strength. Each teacher at Science Vision Academy is not just an educator but a mentor who genuinely cares about every student's success. With small batch sizes and dedicated attention, we ensure that no student is left behind. We believe in nurturing curiosity, building strong foundations, and guiding learners toward excellence with dedication and care. Your success is our commitment."</p>
+                    <div class="message-signature">
+                        <i class="fas fa-quote-right" style="color: #ff6b35;"></i> Committed to Excellence
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faculty Features -->
+        <section class="faculty-features">
+            <div class="features-grid-small">
+                <div class="feature-mini">
+                    <i class="fas fa-users"></i>
+                    <h5>Small Batches</h5>
+                    <p>Personal attention to every student</p>
+                </div>
+                <div class="feature-mini">
+                    <i class="fas fa-clock"></i>
+                    <h5>Regular Doubt Sessions</h5>
+                    <p>Clear concepts immediately</p>
+                </div>
+                <div class="feature-mini">
+                    <i class="fas fa-chart-line"></i>
+                    <h5>Track Record</h5>
+                    <p>Proven results in board exams</p>
+                </div>
+                <div class="feature-mini">
+                    <i class="fas fa-heart"></i>
+                    <h5>Mentorship</h5>
+                    <p>Guidance beyond academics</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Learn from the <span>Best Faculty</span> in Ambikapur</h2>
+            <p style="margin-bottom: 1rem; font-size: 1.2rem;">Limited seats per batch - Enroll today</p>
+            <a href="contact.html" class="btn">Contact Us Now</a>
+        </section>
+    </main>
+
+    <!-- FOOTER - UPDATED -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="../assets/logo.jpg" loading="lazy" decoding="async" alt="Science Vision Academy" class="footer-logo">
+                <h4>Science Vision Academy</h4>
+                <p>Excellence in Science Education</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="faculty.html">Faculty</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="results.html">Results</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
+                <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
+                <p><i class="fas fa-phone"></i> Faculty: 91654 25161</p>
+                <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919669608490" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur, and classes starting soon in Udaipur.</p>
+            <p class="contact-highlight">Admissions Open: Call 9669608490</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

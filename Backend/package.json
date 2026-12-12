@@ -1,0 +1,45 @@
+{
+  "name": "science-vision-academy-backend",
+  "version": "1.0.0",
+  "description": "Production backend for Science Vision Academy (Express + SQLite + Razorpay)",
+  "main": "server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "node --check server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test tests/api.test.js tests/security.test.js tests/ai.eval.test.js tests/render-deploy.test.js tests/operations.test.js",
+    "test:e2e": "node --test tests/browser.e2e.test.js",
+    "test:all": "node --test tests/*.test.js",
+    "predeploy": "node --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-lines=85 --test-coverage-functions=85 --test-coverage-branches=70 tests/*.test.js",
+    "check:deployment": "node scripts/check-deployment.js",
+    "backup:db": "node scripts/backup-db.js",
+    "restore:db": "node scripts/restore-db.js",
+    "prune:logs": "node scripts/prune-logs.js",
+    "verify:staging": "node scripts/verify-staging.js",
+    "backup:full": "node scripts/recovery.js backup",
+    "restore:full": "node scripts/recovery.js restore",
+    "reconcile": "node scripts/reconcile.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.4",
+    "otpauth": "^9.6.0",
+    "pdf-lib": "^1.17.1",
+    "pdfkit": "^0.21.0",
+    "razorpay": "^2.9.6",
+    "zod": "^4.6.7"
+  }
+}

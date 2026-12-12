@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus - Student Dashboard | Science Vision Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            display: flex;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 3px;
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header img {
+            width: 80px;
+            margin-bottom: 1rem;
+            background: white;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .student-info {
+            background: rgba(255,255,255,0.1);
+            margin: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .student-info i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 1rem;
+        }
+
+        .nav-menu li {
+            margin: 0.5rem 0;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #ff6b35;
+        }
+
+        .nav-menu i {
+            width: 24px;
+        }
+
+        .logout-btn {
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .top-bar h2 {
+            color: #0a2463;
+        }
+
+        .back-link {
+            color: #ff6b35;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Class Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: #fff8f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-icon i {
+            font-size: 1.8rem;
+            color: #ff6b35;
+        }
+
+        .info-details h3 {
+            font-size: 1.2rem;
+            color: #0a2463;
+        }
+
+        .info-details p {
+            color: #4a5568;
+        }
+
+        /* Subject Tabs */
+        .subject-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            flex-wrap: wrap;
+        }
+
+        .subject-tab {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: #f7f9fc;
+            color: #4a5568;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .subject-tab.active {
+            background: #ff6b35;
+            color: white;
+        }
+
+        /* Syllabus Container */
+        .syllabus-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 1rem;
+        }
+
+        .subject-header h3 {
+            color: #0a2463;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .download-all {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .download-all:hover {
+            background: #e54e2a;
+            transform: translateY(-2px);
+        }
+
+        /* Chapters List */
+        .chapters-list {
+            list-style: none;
+        }
+
+        .chapter-item {
+            margin-bottom: 1rem;
+            border: 1px solid #eef2f6;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .chapter-header {
+            background: #f7f9fc;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .chapter-header:hover {
+            background: #fff8f5;
+        }
+
+        .chapter-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chapter-title i {
+            color: #ff6b35;
+            transition: 0.3s;
+        }
+
+        .chapter-title h4 {
+            color: #0a2463;
+        }
+
+        .chapter-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .chapter-meta span {
+            color: #4a5568;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .chapter-meta i {
+            color: #ff6b35;
+        }
+
+        .chapter-content {
+            padding: 1.5rem;
+            background: white;
+            border-top: 1px solid #eef2f6;
+            display: none;
+        }
+
+        .chapter-content.active {
+            display: block;
+        }
+
+        .topic-list {
+            list-style: none;
+            padding-left: 2rem;
+        }
+
+        .topic-list li {
+            margin-bottom: 0.8rem;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .topic-list i {
+            color: #ff6b35;
+            font-size: 0.8rem;
+        }
+
+        .resources {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed #ddd;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .resource-link {
+            background: #f7f9fc;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            color: #0a2463;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: 0.3s;
+        }
+
+        .resource-link:hover {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .resource-link i {
+            color: #ff6b35;
+            transition: 0.3s;
+        }
+
+        .resource-link:hover i {
+            color: white;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f7f9fc;
+            border-radius: 10px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .progress-header h4 {
+            color: #0a2463;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eef2f6;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ff6b35;
+            border-radius: 5px;
+            width: 65%;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -280px;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            .subject-tabs {
+                flex-direction: column;
+            }
+            .chapter-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .chapter-meta {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+@media screen and (max-width: 480px) {
+    /* General Layout */
+    body {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .nav-menu li {
+        margin: 0.2rem;
+    }
+    
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Cards & Grids */
+    .stats-grid,
+    .summary-cards,
+    .info-cards,
+    .dashboard-grid,
+    .notice-grid,
+    .materials-grid,
+    .payment-options,
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 0.8rem;
+    }
+    
+    /* Tables */
+    .attendance-table,
+    .marks-table,
+    .students-table,
+    .fee-table,
+    .test-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .attendance-table th,
+    .attendance-table td,
+    .marks-table th,
+    .marks-table td,
+    .students-table th,
+    .students-table td,
+    .fee-table th,
+    .fee-table td,
+    .test-table th,
+    .test-table td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Forms */
+    .filter-section,
+    .doubt-form,
+    .payment-form,
+    .ask-doubt-section {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .filter-group,
+    .form-group {
+        width: 100%;
+    }
+    
+    .filter-group select,
+    .filter-group input,
+    .form-group select,
+    .form-group input,
+    .form-group textarea,
+    .search-box input,
+    .date-picker {
+        width: 100%;
+        padding: 0.6rem;
+    }
+    
+    /* Buttons */
+    .action-buttons,
+    .reply-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .save-btn,
+    .reset-btn,
+    .preview-btn,
+    .send-btn,
+    .cancel-btn,
+    .download-btn,
+    .export-btn,
+    .pay-btn,
+    .ask-btn,
+    .login-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Calendar */
+    .calendar-grid {
+        gap: 2px;
+    }
+    
+    .calendar-day {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    .weekday {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    /* Doubt Cards */
+    .doubt-card,
+    .notice-card,
+    .class-card,
+    .course-card,
+    .faculty-card,
+    .topper-card {
+        padding: 1rem;
+    }
+    
+    .doubt-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .student-badge {
+        width: 100%;
+    }
+    
+    .doubt-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    /* Timetable */
+    .timetable-grid {
+        grid-template-columns: 60px repeat(6, 1fr);
+        font-size: 0.7rem;
+    }
+    
+    .time-slot,
+    .grid-header,
+    .class-cell {
+        padding: 0.3rem;
+    }
+    
+    .class-cell .subject-name {
+        font-size: 0.7rem;
+    }
+    
+    .class-cell .class-name,
+    .class-cell .room-no {
+        font-size: 0.6rem;
+    }
+    
+    /* Faculty Info */
+    .faculty-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .faculty-avatar {
+        margin: 0 auto;
+    }
+    
+    .week-info {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    /* Student Info */
+    .student-info-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-btns {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    /* Progress Bars */
+    .subject-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .subject-label {
+        width: 100%;
+    }
+    
+    .progress-bar {
+        width: 100%;
+    }
+    
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .page-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Notice Board */
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .notice-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Fee Payment */
+    .payment-card {
+        padding: 1rem;
+    }
+    
+    .payment-card i {
+        font-size: 2rem;
+    }
+    
+    /* Test Reports */
+    .filter-tabs {
+        flex-direction: column;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Marks Input */
+    .marks-input {
+        width: 60px;
+    }
+    
+    /* Login Page */
+    .login-card {
+        padding: 1rem;
+    }
+    
+    .login-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+    }
+    
+    .demo-credentials {
+        padding: 1rem;
+    }
+    
+    /* Icons and Text */
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 360px) {
+    .nav-menu a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    
+    .stat-card {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .stat-details h3 {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="../../assets/logo.jpg" alt="Science Vision Academy">
+            <h3>Science Vision Academy</h3>
+            <p>Student Dashboard</p>
+        </div>
+        
+        <div class="student-info">
+            <i class="fas fa-user-circle"></i>
+            <h4>Loading...</h4>
+            <p>Reg No: —</p>
+            <p>Batch: —</p>
+        </div>
+        <ul class="nav-menu">
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="timetable.html">Time Table</a></li>
+    <li><a href="test-reports.html">Test Reports</a></li>
+    <li><a href="study-material.html">Study Material</a></li>
+    <li><a href="doubt-section.html">Doubt Section</a></li>
+    <li><a href="fee-payment.html">Fee Payment</a></li>
+    <li><a href="notice-board.html">Notice Board</a></li>
+    <li><a href="syllabus.html" class="active">Syllabus</a></li>
+    <li class="logout-btn"><a href="../student-login.html">Logout</a></li>
+</ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <h2>Course Syllabus</h2>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-cards" aria-busy="true">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="info-details">
+                    <h3>—</h3>
+                    <p>Enrolled Batch</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="info-details">
+                    <h3 data-academic-year>2026-27</h3>
+                    <p>Academic Year</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="info-details">
+                    <h3>—</h3>
+                    <p>Curriculum Status</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject Tabs -->
+        <div class="subject-tabs">
+            <button type="button" class="subject-tab active">Physics</button>
+            <button type="button" class="subject-tab">Chemistry</button>
+            <button type="button" class="subject-tab">Mathematics</button>
+            <button type="button" class="subject-tab">Biology</button>
+        </div>
+
+        <!-- Syllabus Container -->
+        <div class="syllabus-container">
+            <div class="subject-header">
+                <h3><i class="fas fa-flask"></i> Physics Syllabus</h3>
+                <button type="button" class="download-all">
+                    <i class="fas fa-download"></i> Download All
+                </button>
+            </div>
+
+            <!-- Chapters List -->
+            <ul class="chapters-list">
+                <!-- Chapter 1 -->
+                <li class="chapter-item">
+                    <div class="chapter-header">
+                        <div class="chapter-title">
+                            <i class="fas fa-chevron-right" id="icon-1"></i>
+                            <h4>Chapter 1: Electrostatics</h4>
+                        </div>
+                        <div class="chapter-meta">
+                            <span><i class="fas fa-clock"></i> 8 classes</span>
+                            <span><i class="fas fa-file-pdf"></i> 3 resources</span>
+                            <span><i class="fas fa-check-circle" style="color: #4caf50;"></i> Completed</span>
+                        </div>
+                    </div>
+                    <div class="chapter-content" id="chapter-1">
+                        <h5 style="color: #0a2463; margin-bottom: 0.8rem;">Topics Covered:</h5>
+                        <ul class="topic-list">
+                            <li><i class="fas fa-circle"></i> Electric Charge and Its Properties</li>
+                            <li><i class="fas fa-circle"></i> Coulomb's Law</li>
+                            <li><i class="fas fa-circle"></i> Electric Field and Electric Field Lines</li>
+                            <li><i class="fas fa-circle"></i> Electric Potential and Potential Difference</li>
+                            <li><i class="fas fa-circle"></i> Capacitors and Capacitance</li>
+                        </ul>
+                        <div class="resources">
+                            <a href="/api/public/resources/physics-notes.pdf" class="resource-link" download><i class="fas fa-file-pdf"></i> Notes PDF</a>
+                            <a href="/api/public/resources/physics-notes.pdf" class="resource-link" download><i class="fas fa-video"></i> Video Lecture</a>
+                            <a href="/api/public/resources/physics-notes.pdf" class="resource-link" download><i class="fas fa-tasks"></i> Practice Problems</a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Chapter 2 -->
+                <li class="chapter-item">
+                    <div class="chapter-header">
+                        <div class="chapter-title">
+                            <i class="fas fa-chevron-right" id="icon-2"></i>
+                            <h4>Chapter 2: Current Electricity</h4>
+                        </div>
+                        <div class="chapter-meta">
+                            <span><i class="fas fa-clock"></i> 6 classes</span>
+                            <span><i class="fas fa-file-pdf"></i> 2 resources</span>
+                            <span><i class="fas fa-check-circle" style="color: #4caf50;"></i> Completed</span>
+                        </div>
+                    </div>
+                    <div class="chapter-content" id="chapter-2">
+                        <h5 style="color: #0a2463; margin-bottom: 0.8rem;">Topics Covered:</h5>
+                        <ul class="topic-list">
+                            <li><i class="fas fa-circle"></i> Electric Current and Drift Velocity</li>
+                            <li><i class="fas fa-circle"></i> Ohm's Law and Resistance</li>
+                            <li><i class="fas fa-circle"></i> Kirchhoff's Laws</li>
+                            <li><i class="fas fa-circle"></i> Wheatstone Bridge</li>
+                            <li><i class="fas fa-circle"></i> Potentiometer</li>
+                        </ul>
+                        <div class="resources">
+                            <a href="/api/public/resources/physics-notes.pdf" class="resource-link" download><i class="fas fa-file-pdf"></i> Notes PDF</a>
+                            <a href="/api/public/resources/physics-notes.pdf" class="resource-link" download><i class="fas fa-video"></i> Video Lecture</a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Chapter 3 -->
+                <li class="chapter-item">
+                    <div class="chapter-header">
+                        <div class="chapter-title">
+                            <i class="fas fa-chevron-right" id="icon-3"></i>
+                            <h4>Chapter 3: Magnetic Effects of Current</h4>
+                        </div>
+                        <div class="chapter-meta">
+                            <span><i class="fas fa-clock"></i> 7 classes</span>
+                            <span><i class="fas fa-file-pdf"></i> 3 resources</span>
+                            <span><i class="fas fa-clock" style="color: #ff6b35;"></i> In Progress</span>
+                        </div>
+                    </div>
+                    <div class="chapter-content" id="chapter-3">
+                        <h5 style="color: #0a2463; margin-bottom: 0.8rem;">Topics Covered:</h5>
+                        <ul class="topic-list">
+                            <li><i class="fas fa-circle"></i> Biot-Savart Law</li>
+                            <li><i class="fas fa-circle"></i> Ampere's Circuital Law</li>
+                            <li><i class="fas fa-circle"></i> Force on Current-Carrying Conductor</li>
+                            <li><i class="fas fa-circle"></i> Moving Coil Galvanometer</li>
+                        </ul>
+                        <div class="resources">
+                            <a href="/api/public/resources/physics-notes.pdf" class="resource-link" download><i class="fas fa-file-pdf"></i> Notes PDF</a>
+                            <a href="/api/public/resources/physics-notes.pdf" class="resource-link" download><i class="fas fa-video"></i> Video Lecture</a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Chapter 4 -->
+                <li class="chapter-item">
+                    <div class="chapter-header">
+                        <div class="chapter-title">
+                            <i class="fas fa-chevron-right" id="icon-4"></i>
+                            <h4>Chapter 4: Electromagnetic Induction</h4>
+                        </div>
+                        <div class="chapter-meta">
+                            <span><i class="fas fa-clock"></i> 5 classes</span>
+                            <span><i class="fas fa-file-pdf"></i> 2 resources</span>
+                            <span><i class="fas fa-clock" style="color: #ff6b35;"></i> In Progress</span>
+                        </div>
+                    </div>
+                    <div class="chapter-content" id="chapter-4">
+                        <h5 style="color: #0a2463; margin-bottom: 0.8rem;">Topics Covered:</h5>
+                        <ul class="topic-list">
+                            <li><i class="fas fa-circle"></i> Faraday's Laws</li>
+                            <li><i class="fas fa-circle"></i> Lenz's Law</li>
+                            <li><i class="fas fa-circle"></i> Self and Mutual Inductance</li>
+                            <li><i class="fas fa-circle"></i> AC Generator</li>
+                        </ul>
+                        <div class="resources">
+                            <a href="/api/public/resources/physics-notes.pdf" class="resource-link" download><i class="fas fa-file-pdf"></i> Notes PDF</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <h4>Overall Progress</h4>
+                    <span style="color: #ff6b35; font-weight: 600;">65% Complete</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+                <div class="progress-stats">
+                    <span>8/12 Chapters Completed</span>
+                    <span>26/40 Topics Covered</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/portal.js"></script>
+</body>
+</html>

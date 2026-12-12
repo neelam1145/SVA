@@ -1,0 +1,320 @@
+/* Floating SVA AI Assistant + Action Buttons (non-overlapping above-the-fold layout) */
+.sva-float-actions {
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 950;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (max-width: 1023px) {
+    /* On mobile/tablet at y=0, keep hero unobstructed; reveal compact launcher once scrolled past hero */
+    .sva-float-actions {
+        display: none;
+        bottom: 12px;
+        right: 12px;
+    }
+    .sva-float-actions.sva-float-visible {
+        display: flex;
+    }
+    .sva-float-actions .sva-float-wa {
+        display: none;
+    }
+    .sva-float-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+    }
+}
+
+.sva-ai-quick-contact {
+    display: flex;
+    gap: 0.45rem;
+    padding: 0.42rem 0.8rem;
+    background: #eff6ff;
+    border-bottom: 1px solid #dbeafe;
+    font-size: 0.76rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sva-ai-quick-contact a {
+    color: #0a2463;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.sva-ai-quick-contact a:hover {
+    text-decoration: underline;
+}
+
+.sva-float-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    font-size: 1.25rem;
+    transition: transform 0.2s;
+}
+
+.sva-float-btn:hover {
+    transform: scale(1.08);
+}
+
+.sva-float-wa {
+    background: #25d366;
+}
+
+.sva-float-enq {
+    background: #c83e11;
+}
+
+.sva-float-ai {
+    background: linear-gradient(135deg, #0a2463, #2563eb);
+    border: 2px solid #facc15;
+    cursor: pointer;
+    position: relative;
+}
+
+.sva-float-ai::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid #fff;
+}
+
+/* Floating SVA AI Assistant Popup */
+.sva-ai-popup {
+    position: fixed;
+    bottom: 20px;
+    right: 80px;
+    width: 375px;
+    max-width: calc(100vw - 24px);
+    height: 520px;
+    max-height: calc(100vh - 90px);
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 22px 55px rgba(7, 25, 71, 0.3);
+    border: 1px solid #cbd5e1;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1300;
+    font-family: 'Poppins', sans-serif;
+}
+
+.sva-ai-popup.open {
+    display: flex;
+}
+
+.sva-ai-header {
+    background: linear-gradient(135deg, #071947, #0a2463);
+    color: #fff;
+    padding: 0.9rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.sva-ai-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.sva-ai-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #facc15;
+    color: #071947;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.sva-ai-header h4 {
+    font-size: 0.95rem;
+    margin: 0;
+    color: #fff;
+}
+
+.sva-ai-header span {
+    font-size: 0.72rem;
+    color: #86efac;
+    display: block;
+}
+
+.sva-ai-header-actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.sva-ai-header-actions button {
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sva-ai-header-actions button:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.sva-ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.9rem;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.sva-ai-msg {
+    max-width: 88%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.sva-ai-msg.user {
+    align-self: flex-end;
+    background: #0a2463;
+    color: #fff;
+    border-bottom-right-radius: 3px;
+}
+
+.sva-ai-msg.assistant {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 3px;
+}
+
+.sva-ai-msg.assistant code {
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    color: #0a2463;
+}
+
+.sva-ai-msg.assistant a {
+    color: #ff6b35;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.sva-ai-starters {
+    padding: 0.5rem 0.8rem;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+}
+
+.sva-ai-starter-btn {
+    white-space: nowrap;
+    background: #fff7f3;
+    color: #0a2463;
+    border: 1px solid #fed7aa;
+    border-radius: 50px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.sva-ai-starter-btn:hover {
+    background: #c83e11;
+    color: #fff;
+    border-color: #c83e11;
+}
+
+.sva-ai-input-bar {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.65rem 0.8rem;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+}
+
+.sva-ai-input-bar input {
+    flex: 1;
+    padding: 0.55rem 0.8rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    outline: none;
+}
+
+.sva-ai-input-bar input:focus {
+    border-color: #0a2463;
+}
+
+.sva-ai-input-bar button {
+    background: #c83e11;
+    color: #fff;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sva-ai-popup .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 520px) {
+    .sva-ai-popup {
+        right: 12px;
+        bottom: 78px;
+        width: calc(100vw - 24px);
+        height: 440px;
+    }
+}

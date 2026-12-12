@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard - Science Vision Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            display: flex;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 3px;
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header img {
+            width: 80px;
+            margin-bottom: 1rem;
+            background: white;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .faculty-info {
+            background: rgba(255,255,255,0.1);
+            margin: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .faculty-info i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 1rem;
+        }
+
+        .nav-menu li {
+            margin: 0.5rem 0;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #ff6b35;
+        }
+
+        .nav-menu i {
+            width: 24px;
+        }
+
+        .logout-btn {
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .top-bar h2 {
+            color: #0a2463;
+        }
+
+        .date {
+            color: #ff6b35;
+            font-weight: 500;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: #fff8f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon i {
+            font-size: 1.8rem;
+            color: #ff6b35;
+        }
+
+        .stat-details h3 {
+            font-size: 1.8rem;
+            color: #0a2463;
+        }
+
+        .stat-details p {
+            color: #4a5568;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 1rem;
+        }
+
+        .card-header h3 {
+            color: #0a2463;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-header i {
+            color: #ff6b35;
+        }
+
+        .view-link {
+            color: #ff6b35;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* Class List */
+        .class-list {
+            list-style: none;
+        }
+
+        .class-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .class-item:last-child {
+            border-bottom: none;
+        }
+
+        .class-info h4 {
+            color: #0a2463;
+            margin-bottom: 0.3rem;
+        }
+
+        .class-info p {
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        .class-stats {
+            text-align: right;
+        }
+
+        .class-stats span {
+            display: block;
+            font-weight: 600;
+        }
+
+        .present {
+            color: #4caf50;
+        }
+
+        .absent {
+            color: #f44336;
+        }
+
+        /* Pending Tasks */
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-icon {
+            width: 40px;
+            height: 40px;
+            background: #fff8f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-icon i {
+            color: #ff6b35;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-info h4 {
+            color: #0a2463;
+            margin-bottom: 0.2rem;
+        }
+
+        .task-info p {
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        .task-badge {
+            background: #ff6b35;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            background: #f7f9fc;
+            padding: 1.5rem 1rem;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #ff6b35;
+            transform: translateY(-3px);
+        }
+
+        .action-btn:hover i,
+        .action-btn:hover span {
+            color: white;
+        }
+
+        .action-btn i {
+            font-size: 1.8rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .action-btn span {
+            color: #0a2463;
+            font-weight: 500;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -280px;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .stats-grid,
+            .dashboard-grid,
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="/css/account-security.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="../../assets/logo.jpg" alt="Science Vision Academy">
+            <h3>Science Vision Academy</h3>
+            <p>Faculty Dashboard</p>
+        </div>
+        
+        <div class="faculty-info">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h4>Loading...</h4>
+            <p>Faculty</p>
+            <p>EMP ID: —</p>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="attendance.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+            <li><a href="upload-marks.html"><i class="fas fa-upload"></i> Upload Marks</a></li>
+            <li><a href="doubt-reply.html"><i class="fas fa-question-circle"></i> Doubt Reply</a></li>
+            <li><a href="students.html"><i class="fas fa-users"></i> Students</a></li>
+            <li><a href="timetable.html"><i class="fas fa-clock"></i> Time Table</a></li>
+            <li class="logout-btn"><a href="../student-login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div>
+                <h2>Faculty Dashboard</h2>
+                <p>Welcome back, Faculty Member</p>
+            </div>
+            <div class="date">
+                <i class="far fa-calendar-alt"></i> Academic Portal
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid" aria-busy="true">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>—</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>—</h3>
+                    <p>Present Today</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>—</h3>
+                    <p>Classes Today</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>—</h3>
+                    <p>Pending Doubts</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Today's Classes -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-clock"></i> Today's Classes</h3>
+                    <a href="timetable.html" class="view-link">View Full <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <ul class="class-list">
+                    <li class="class-item">
+                        <div class="class-info">
+                            <h4>12th Science - Batch A</h4>
+                            <p><i class="fas fa-book" style="color: #ff6b35;"></i> Physics</p>
+                        </div>
+                        <div class="class-stats">
+                            <span>6:00 - 7:00 AM</span>
+                            <span class="present">24 present</span>
+                        </div>
+                    </li>
+                    <li class="class-item">
+                        <div class="class-info">
+                            <h4>11th Science - Batch B</h4>
+                            <p><i class="fas fa-book" style="color: #ff6b35;"></i> Physics</p>
+                        </div>
+                        <div class="class-stats">
+                            <span>7:00 - 8:00 AM</span>
+                            <span class="present">28 present</span>
+                        </div>
+                    </li>
+                    <li class="class-item">
+                        <div class="class-info">
+                            <h4>12th Science - Batch C</h4>
+                            <p><i class="fas fa-book" style="color: #ff6b35;"></i> Physics</p>
+                        </div>
+                        <div class="class-stats">
+                            <span>9:00 - 10:00 AM</span>
+                            <span class="present">22 present</span>
+                        </div>
+                    </li>
+                    <li class="class-item">
+                        <div class="class-info">
+                            <h4>11th Science - Batch A</h4>
+                            <p><i class="fas fa-book" style="color: #ff6b35;"></i> Physics</p>
+                        </div>
+                        <div class="class-stats">
+                            <span>10:00 - 11:00 AM</span>
+                            <span class="absent">Not started</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Pending Tasks -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-tasks"></i> Pending Tasks</h3>
+                    <span style="color: #ff6b35;">5 pending</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="task-icon">
+                            <i class="fas fa-question"></i>
+                        </div>
+                        <div class="task-info">
+                            <h4>Reply to Doubts</h4>
+                            <p>5 doubts pending from 12th Science</p>
+                        </div>
+                        <span class="task-badge">Urgent</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="task-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <div class="task-info">
+                            <h4>Upload Test Marks</h4>
+                            <p>Physics test - 12th Batch A</p>
+                        </div>
+                        <span class="task-badge">Today</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="task-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="task-info">
+                            <h4>Mark Attendance</h4>
+                            <p>11th Science - Batch B</p>
+                        </div>
+                        <span class="task-badge">Pending</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <a href="attendance.html" class="action-btn">
+                <i class="fas fa-calendar-check"></i>
+                <span>Mark Attendance</span>
+            </a>
+            <a href="upload-marks.html" class="action-btn">
+                <i class="fas fa-upload"></i>
+                <span>Upload Marks</span>
+            </a>
+            <a href="doubt-reply.html" class="action-btn">
+                <i class="fas fa-reply"></i>
+                <span>Reply Doubts</span>
+            </a>
+            <a href="students.html" class="action-btn">
+                <i class="fas fa-users"></i>
+                <span>View Students</span>
+            </a>
+        </div>
+    </div>
+    <script src="/js/account-security.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/portal.js"></script>
+</body>
+</html>

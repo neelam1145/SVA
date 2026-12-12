@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student and Faculty Portal login for Science Vision Academy, Ambikapur.">
+    <meta property="og:title" content="Portal Login - Science Vision Academy">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <title>Portal Login - Science Vision Academy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== STUDENT LOGIN PAGE SPECIFIC STYLES ===== */
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .orange-accent {
+            width: 60px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Login Section */
+        .login-section {
+            padding: 4rem 5%;
+            background: #f7f9fc;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .login-container {
+            max-width: 450px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Login Tabs */
+        .login-tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            background: white;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: var(--sva-accent-text, #c23b0d);
+            border-bottom: 3px solid var(--sva-accent-bg, #c23b0d);
+            background: #fff8f5;
+        }
+        
+        .tab-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Login Card */
+        .login-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header h2 {
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header p {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+        
+        /* Form Styles */
+        .login-form {
+            display: none;
+        }
+        
+        .login-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #0a2463;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group label i {
+            color: var(--sva-accent-text, #c23b0d);
+            margin-right: 5px;
+        }
+        
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            color: var(--sva-accent-text, #c23b0d);
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 45px;
+            border: 2px solid #eef2f6;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            color: #4a5568;
+            cursor: pointer;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4a5568;
+        }
+        
+        .forgot-link {
+            color: var(--sva-accent-text, #c23b0d);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        
+        .login-btn-submit {
+            background: var(--sva-accent-bg, #c23b0d);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .login-btn-submit:hover {
+            background: var(--sva-accent-bg-hover, #a9320a);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(194, 59, 13, 0.3);
+        }
+        
+        /* Register Link */
+        .register-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eef2f6;
+        }
+        
+        .register-link p {
+            color: #4a5568;
+        }
+        
+        .register-link a {
+            color: var(--sva-accent-text, #c23b0d);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Features Grid */
+        .features-preview {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .feature-preview {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .feature-preview i {
+            font-size: 2rem;
+            color: #c23b0d;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-preview span {
+            display: block;
+            color: #0a2463;
+            font-weight: 600;
+        }
+        
+        /* Demo Credentials */
+        .demo-credentials {
+            margin-top: 2rem;
+            background: #fff8f5;
+            border: 2px dashed #c23b0d;
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .demo-credentials h4 {
+            color: #0a2463;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .demo-credentials h4 i {
+            color: #c23b0d;
+        }
+        
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,107,53,0.2);
+        }
+        
+        .credential-item:last-child {
+            border-bottom: none;
+        }
+        
+        .credential-item .role {
+            font-weight: 600;
+            color: #0a2463;
+        }
+        
+        .credential-item .value {
+            color: #c23b0d;
+            font-family: monospace;
+        }
+        
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .features-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .login-card {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .features-preview {
+                grid-template-columns: 1fr;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+@media screen and (max-width: 480px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .nav-menu li {
+        margin: 0.2rem;
+    }
+    
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Cards & Grids */
+    .stats-grid,
+    .summary-cards,
+    .info-cards,
+    .dashboard-grid,
+    .notice-grid,
+    .materials-grid,
+    .payment-options,
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 0.8rem;
+    }
+    
+    /* Tables */
+    .attendance-table,
+    .marks-table,
+    .students-table,
+    .fee-table,
+    .test-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .attendance-table th,
+    .attendance-table td,
+    .marks-table th,
+    .marks-table td,
+    .students-table th,
+    .students-table td,
+    .fee-table th,
+    .fee-table td,
+    .test-table th,
+    .test-table td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Forms */
+    .filter-section,
+    .doubt-form,
+    .payment-form,
+    .ask-doubt-section {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .filter-group,
+    .form-group {
+        width: 100%;
+    }
+    
+    .filter-group select,
+    .filter-group input,
+    .form-group select,
+    .form-group input,
+    .form-group textarea,
+    .search-box input,
+    .date-picker {
+        width: 100%;
+        padding: 0.6rem;
+    }
+    
+    /* Buttons */
+    .action-buttons,
+    .reply-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .save-btn,
+    .reset-btn,
+    .preview-btn,
+    .send-btn,
+    .cancel-btn,
+    .download-btn,
+    .export-btn,
+    .pay-btn,
+    .ask-btn,
+    .login-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Calendar */
+    .calendar-grid {
+        gap: 2px;
+    }
+    
+    .calendar-day {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    .weekday {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    /* Doubt Cards */
+    .doubt-card,
+    .notice-card,
+    .class-card,
+    .course-card,
+    .faculty-card,
+    .topper-card {
+        padding: 1rem;
+    }
+    
+    .doubt-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .student-badge {
+        width: 100%;
+    }
+    
+    .doubt-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    /* Timetable */
+    .timetable-grid {
+        grid-template-columns: 60px repeat(6, 1fr);
+        font-size: 0.7rem;
+    }
+    
+    .time-slot,
+    .grid-header,
+    .class-cell {
+        padding: 0.3rem;
+    }
+    
+    .class-cell .subject-name {
+        font-size: 0.7rem;
+    }
+    
+    .class-cell .class-name,
+    .class-cell .room-no {
+        font-size: 0.6rem;
+    }
+    
+    /* Faculty Info */
+    .faculty-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .faculty-avatar {
+        margin: 0 auto;
+    }
+    
+    .week-info {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    /* Student Info */
+    .student-info-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-btns {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    /* Progress Bars */
+    .subject-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .subject-label {
+        width: 100%;
+    }
+    
+    .progress-bar {
+        width: 100%;
+    }
+    
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .page-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Notice Board */
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .notice-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Fee Payment */
+    .payment-card {
+        padding: 1rem;
+    }
+    
+    .payment-card i {
+        font-size: 2rem;
+    }
+    
+    /* Test Reports */
+    .filter-tabs {
+        flex-direction: column;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Marks Input */
+    .marks-input {
+        width: 60px;
+    }
+    
+    /* Login Page */
+    .login-card {
+        padding: 1rem;
+    }
+    
+    .login-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+    }
+    
+    .demo-credentials {
+        padding: 1rem;
+    }
+    
+    /* Icons and Text */
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 360px) {
+    .nav-menu a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    
+    .stat-card {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .stat-details h3 {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+    <link rel="stylesheet" href="/css/account-security.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Navigation -->
+    <div class="notification-bar">
+        <div class="notification-content">
+            <span><i class="fas fa-bullhorn" aria-hidden="true"></i> 2026–27 Admissions Open (Class 6–12 &amp; Entrances) &bull; Free Demo: <a href="tel:9669608490">9669608490</a></span>
+        </div>
+    </div>
+    <div class="sva-utility-bar">
+        <div class="sva-utility-links">
+            <a href="student-login.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+            <a href="tel:9669608490"><i class="fas fa-phone-alt"></i> 9669608490</a>
+        </div>
+        <a href="contact.html" class="sva-utility-loc"><i class="fas fa-map-marker-alt"></i> Gandhinagar, Ambikapur</a>
+    </div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../assets/logo.jpg" decoding="async" alt="Science Vision Academy Logo">
+                <span class="academy-name">Science Vision Academy</span>
+            </div>
+            <ul class="nav-menu" id="primary-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <a href="about.html" class="nav-dropdown-toggle">About <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="about.html">About Academy</a></li>
+                        <li><a href="faculty.html">Our Faculty</a></li>
+                        <li><a href="gallery.html">Campus Gallery</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="courses.html" class="nav-dropdown-toggle">Courses <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="courses.html#school-courses">Class 6–12 Science</a></li>
+                        <li><a href="courses.html#competitive-courses">CUET, PAT, PET, PPT, PPHT</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="../index.html#study-resources" class="nav-dropdown-toggle">Resources <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/api/public/resources/physics-notes.pdf" download>Free PDF Notes</a></li>
+                        <li><a href="/api/public/resources/question-papers.pdf" download>Practice Papers</a></li>
+                        <li><a href="/api/public/resources/formula-sheet.pdf" download>Formula Sheets</a></li>
+                        <li><a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer">YouTube Lectures</a></li>
+                    </ul>
+                </li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="student-login.html" class="login-btn">Login</a></li>
+            </ul>
+            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>Student Portal</h1>
+            <div class="orange-accent"></div>
+            <p>Access your courses, tests, study material and more</p>
+        </section>
+
+        <!-- Login Section -->
+        <section class="login-section">
+            <div class="login-container">
+               <!-- Login Tabs - Only Student & Faculty -->
+<div class="login-tabs">
+    <button type="button" class="tab-btn active" data-role="student">
+        <i class="fas fa-user-graduate"></i> Student
+    </button>
+    <button type="button" class="tab-btn" data-role="faculty">
+        <i class="fas fa-chalkboard-teacher"></i> Faculty
+    </button>
+</div>
+
+               <!-- Student Login Form -->
+<div id="student-login" class="login-card">
+    <div class="login-header">
+        <h2>Student Login</h2>
+        <p>Enter your credentials to access your dashboard</p>
+    </div>
+    
+    <form class="login-form active" id="studentForm">
+        <div class="form-group">
+            <label for="studentId"><i class="fas fa-id-card" aria-hidden="true"></i> Registration Number</label>
+            <div class="input-group">
+                <i class="fas fa-user" aria-hidden="true"></i>
+                <input type="text" id="studentId" placeholder="Enter registration number" required autocomplete="username">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="studentPassword"><i class="fas fa-lock" aria-hidden="true"></i> Password</label>
+            <div class="input-group">
+                <i class="fas fa-key" aria-hidden="true"></i>
+                <input type="password" id="studentPassword" placeholder="Enter password" required autocomplete="current-password">
+                <button type="button" class="password-toggle" data-target="studentPassword" aria-label="Show password" style="background:none;border:none;cursor:pointer;position:absolute;right:12px;"><i class="fas fa-eye" aria-hidden="true"></i></button>
+            </div>
+        </div>
+        
+        <div class="remember-forgot">
+            <label class="remember" for="studentRemember">
+                <input type="checkbox" id="studentRemember"> Remember me
+            </label>
+            <button type="button" class="forgot-link" data-role="student" style="background:none;border:none;cursor:pointer;font:inherit;">Forgot password?</button>
+        </div>
+        <div id="studentLoginError" role="alert" style="display:none;margin-bottom:1rem;padding:0.75rem 1rem;border-radius:8px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-size:0.9rem;"></div>
+        
+        <button type="submit" class="login-btn-submit" id="studentSubmitBtn">
+            <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+        </button>
+    </form>
+    
+    <div class="register-link">
+        <p>New student? <a href="contact.html">Contact Academy</a></p>
+    </div>
+</div>
+
+<!-- Faculty Login Form -->
+<div id="faculty-login" class="login-card" style="display: none;">
+    <div class="login-header">
+        <h2>Faculty Login</h2>
+        <p>Access teaching dashboard</p>
+    </div>
+    
+    <form class="login-form active" id="facultyForm">
+        <div class="form-group">
+            <label for="facultyId"><i class="fas fa-id-card" aria-hidden="true"></i> Employee ID</label>
+            <div class="input-group">
+                <i class="fas fa-user-tie" aria-hidden="true"></i>
+                <input type="text" id="facultyId" placeholder="Enter employee ID" required autocomplete="username">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="facultyPassword"><i class="fas fa-lock" aria-hidden="true"></i> Password</label>
+            <div class="input-group">
+                <i class="fas fa-key" aria-hidden="true"></i>
+                <input type="password" id="facultyPassword" placeholder="Enter password" required autocomplete="current-password">
+                <button type="button" class="password-toggle" data-target="facultyPassword" aria-label="Show password" style="background:none;border:none;cursor:pointer;position:absolute;right:12px;"><i class="fas fa-eye" aria-hidden="true"></i></button>
+            </div>
+        </div>
+        
+        <div class="remember-forgot">
+            <label class="remember" for="facultyRemember">
+                <input type="checkbox" id="facultyRemember"> Remember me
+            </label>
+            <button type="button" class="forgot-link" data-role="faculty" style="background:none;border:none;cursor:pointer;font:inherit;">Forgot password?</button>
+        </div>
+        <div id="facultyLoginError" role="alert" style="display:none;margin-bottom:1rem;padding:0.75rem 1rem;border-radius:8px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-size:0.9rem;"></div>
+        
+        <button type="submit" class="login-btn-submit" id="facultySubmitBtn">
+            <i class="fas fa-sign-in-alt"></i> Login as Faculty
+        </button>
+    </form>
+</div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section style="background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%); color: white; padding: 3rem 5%; text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Don't have login credentials?</h2>
+            <p style="margin-bottom: 2rem;">Contact the academy to get your student login</p>
+            <a href="contact.html" style="background: #c23b0d; color: white; padding: 1rem 2.5rem; border-radius: 5px; text-decoration: none; font-weight: 600; display: inline-block;">Contact Admin</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <!-- FOOTER - UPDATED -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <img src="../assets/logo.jpg" loading="lazy" decoding="async" alt="Science Vision Academy" class="footer-logo">
+            <h4>Science Vision Academy</h4>
+            <p>Excellence in Science Education</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="results.html">Results</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
+            <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
+            <p><i class="fas fa-phone"></i> Faculty: 91654 25161</p>
+            <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/919669608490" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur, and classes starting soon in Udaipur.</p>
+        <p class="contact-highlight">Admissions Open: Call 9669608490</p>
+    </div>
+</footer>
+
+    <script src="/js/account-security.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/student-login.js"></script>
+</body>
+</html>

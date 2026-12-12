@@ -1,0 +1,40 @@
+/* Shared responsive sidebar drawer & portal utilities */
+.sva-sidebar-toggle {
+  display: none;
+  background: #0a2463;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 0.85rem;
+  font-size: 1rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.sva-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 25, 71, 0.55);
+  z-index: 1150;
+}
+
+.sva-sidebar-backdrop.active {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .sva-sidebar-toggle {
+    display: inline-flex;
+  }
+  .sidebar {
+    transition: left 0.25s ease;
+    z-index: 1200;
+  }
+  .sidebar.sva-sidebar-open {
+    left: 0 !important;
+  }
+}

@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Material - Student Dashboard | Science Vision Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            display: flex;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 3px;
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header img {
+            width: 80px;
+            margin-bottom: 1rem;
+            background: white;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .student-info {
+            background: rgba(255,255,255,0.1);
+            margin: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .student-info i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 1rem;
+        }
+
+        .nav-menu li {
+            margin: 0.5rem 0;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #ff6b35;
+        }
+
+        .nav-menu i {
+            width: 24px;
+        }
+
+        .logout-btn {
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .top-bar h2 {
+            color: #0a2463;
+        }
+
+        .back-link {
+            color: #ff6b35;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Subject Tabs */
+        .subject-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            flex-wrap: wrap;
+        }
+
+        .subject-tab {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: #f7f9fc;
+            color: #4a5568;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .subject-tab.active {
+            background: #ff6b35;
+            color: white;
+        }
+
+        /* Material Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255,107,53,0.2);
+        }
+
+        .category-card i {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h4 {
+            color: #0a2463;
+            margin-bottom: 0.3rem;
+        }
+
+        .category-card p {
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        /* Materials Container */
+        .materials-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 1rem;
+        }
+
+        .section-header h3 {
+            color: #0a2463;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Materials Grid */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .material-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: #f7f9fc;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .material-card:hover {
+            background: #fff8f5;
+            transform: translateX(5px);
+        }
+
+        .material-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .material-icon i {
+            font-size: 1.5rem;
+            color: #ff6b35;
+        }
+
+        .material-info {
+            flex: 1;
+        }
+
+        .material-info h4 {
+            color: #0a2463;
+            margin-bottom: 0.3rem;
+        }
+
+        .material-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #4a5568;
+        }
+
+        .material-meta i {
+            color: #ff6b35;
+            margin-right: 0.2rem;
+        }
+
+        .download-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #e54e2a;
+        }
+
+        /* Quick Access Section */
+        .quick-access {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f7f9fc;
+            border-radius: 10px;
+        }
+
+        .quick-access h4 {
+            color: #0a2463;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-items {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-item {
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .quick-item:hover {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .quick-item:hover i {
+            color: white;
+        }
+
+        .quick-item i {
+            color: #ff6b35;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -280px;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+            .subject-tabs {
+                flex-direction: column;
+            }
+        }
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+@media screen and (max-width: 480px) {
+    /* General Layout */
+    body {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .nav-menu li {
+        margin: 0.2rem;
+    }
+    
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Cards & Grids */
+    .stats-grid,
+    .summary-cards,
+    .info-cards,
+    .dashboard-grid,
+    .notice-grid,
+    .materials-grid,
+    .payment-options,
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 0.8rem;
+    }
+    
+    /* Tables */
+    .attendance-table,
+    .marks-table,
+    .students-table,
+    .fee-table,
+    .test-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .attendance-table th,
+    .attendance-table td,
+    .marks-table th,
+    .marks-table td,
+    .students-table th,
+    .students-table td,
+    .fee-table th,
+    .fee-table td,
+    .test-table th,
+    .test-table td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Forms */
+    .filter-section,
+    .doubt-form,
+    .payment-form,
+    .ask-doubt-section {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .filter-group,
+    .form-group {
+        width: 100%;
+    }
+    
+    .filter-group select,
+    .filter-group input,
+    .form-group select,
+    .form-group input,
+    .form-group textarea,
+    .search-box input,
+    .date-picker {
+        width: 100%;
+        padding: 0.6rem;
+    }
+    
+    /* Buttons */
+    .action-buttons,
+    .reply-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .save-btn,
+    .reset-btn,
+    .preview-btn,
+    .send-btn,
+    .cancel-btn,
+    .download-btn,
+    .export-btn,
+    .pay-btn,
+    .ask-btn,
+    .login-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Calendar */
+    .calendar-grid {
+        gap: 2px;
+    }
+    
+    .calendar-day {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    .weekday {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    /* Doubt Cards */
+    .doubt-card,
+    .notice-card,
+    .class-card,
+    .course-card,
+    .faculty-card,
+    .topper-card {
+        padding: 1rem;
+    }
+    
+    .doubt-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .student-badge {
+        width: 100%;
+    }
+    
+    .doubt-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    /* Timetable */
+    .timetable-grid {
+        grid-template-columns: 60px repeat(6, 1fr);
+        font-size: 0.7rem;
+    }
+    
+    .time-slot,
+    .grid-header,
+    .class-cell {
+        padding: 0.3rem;
+    }
+    
+    .class-cell .subject-name {
+        font-size: 0.7rem;
+    }
+    
+    .class-cell .class-name,
+    .class-cell .room-no {
+        font-size: 0.6rem;
+    }
+    
+    /* Faculty Info */
+    .faculty-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .faculty-avatar {
+        margin: 0 auto;
+    }
+    
+    .week-info {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    /* Student Info */
+    .student-info-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-btns {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    /* Progress Bars */
+    .subject-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .subject-label {
+        width: 100%;
+    }
+    
+    .progress-bar {
+        width: 100%;
+    }
+    
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .page-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Notice Board */
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .notice-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Fee Payment */
+    .payment-card {
+        padding: 1rem;
+    }
+    
+    .payment-card i {
+        font-size: 2rem;
+    }
+    
+    /* Test Reports */
+    .filter-tabs {
+        flex-direction: column;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Marks Input */
+    .marks-input {
+        width: 60px;
+    }
+    
+    /* Login Page */
+    .login-card {
+        padding: 1rem;
+    }
+    
+    .login-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+    }
+    
+    .demo-credentials {
+        padding: 1rem;
+    }
+    
+    /* Icons and Text */
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 360px) {
+    .nav-menu a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    
+    .stat-card {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .stat-details h3 {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="../../assets/logo.jpg" alt="Science Vision Academy">
+            <h3>Science Vision Academy</h3>
+            <p>Student Dashboard</p>
+        </div>
+        
+        <div class="student-info">
+            <i class="fas fa-user-circle"></i>
+            <h4>Loading...</h4>
+            <p>Reg No: —</p>
+            <p>Batch: —</p>
+        </div>
+        <ul class="nav-menu">
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="timetable.html">Time Table</a></li>
+    <li><a href="test-reports.html">Test Reports</a></li>
+    <li><a href="study-material.html" class="active">Study Material</a></li>
+    <li><a href="doubt-section.html">Doubt Section</a></li>
+    <li><a href="fee-payment.html">Fee Payment</a></li>
+    <li><a href="notice-board.html">Notice Board</a></li>
+    <li><a href="syllabus.html">Syllabus</a></li>
+    <li class="logout-btn"><a href="../student-login.html">Logout</a></li>
+</ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <h2>Study Material</h2>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <!-- Subject Tabs -->
+        <div class="subject-tabs">
+            <button type="button" class="subject-tab active">All Subjects</button>
+            <button type="button" class="subject-tab">Physics</button>
+            <button type="button" class="subject-tab">Chemistry</button>
+            <button type="button" class="subject-tab">Mathematics</button>
+            <button type="button" class="subject-tab">Biology</button>
+        </div>
+
+        <!-- Material Categories -->
+        <div class="categories-grid">
+            <div class="category-card">
+                <i class="fas fa-book"></i>
+                <h4>Notes</h4>
+                <p>Chapter-wise notes</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-file-pdf"></i>
+                <h4>PDFs</h4>
+                <p>Study material PDFs</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-video"></i>
+                <h4>Video Lectures</h4>
+                <p>Recorded classes</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-tasks"></i>
+                <h4>Assignments</h4>
+                <p>Practice problems</p>
+            </div>
+        </div>
+
+        <!-- Materials Container -->
+        <div class="materials-container">
+            <div class="section-header">
+                <h3><i class="fas fa-folder-open"></i> Physics Materials</h3>
+                <span style="color: #ff6b35;">12 files</span>
+            </div>
+
+            <div class="materials-grid">
+                <!-- Material 1 -->
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="material-info">
+                        <h4>Electrostatics Notes</h4>
+                        <div class="material-meta">
+                            <span><i class="fas fa-file"></i> PDF</span>
+                            <span><i class="fas fa-calendar"></i> Mar 10, 2026</span>
+                            <span><i class="fas fa-download"></i> 234 downloads</span>
+                        </div>
+                    </div>
+                    <button type="button" class="download-btn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+
+                <!-- Material 2 -->
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="material-info">
+                        <h4>Electrostatics Video Lecture</h4>
+                        <div class="material-meta">
+                            <span><i class="fas fa-clock"></i> 45 mins</span>
+                            <span><i class="fas fa-calendar"></i> Mar 8, 2026</span>
+                            <span><i class="fas fa-eye"></i> 156 views</span>
+                        </div>
+                    </div>
+                    <button type="button" class="download-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+
+                <!-- Material 3 -->
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="material-info">
+                        <h4>Current Electricity Formulas</h4>
+                        <div class="material-meta">
+                            <span><i class="fas fa-file"></i> PDF</span>
+                            <span><i class="fas fa-calendar"></i> Mar 5, 2026</span>
+                            <span><i class="fas fa-download"></i> 189 downloads</span>
+                        </div>
+                    </div>
+                    <button type="button" class="download-btn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+
+                <!-- Material 4 -->
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <div class="material-info">
+                        <h4>Practice Problems - Electrostatics</h4>
+                        <div class="material-meta">
+                            <span><i class="fas fa-file"></i> DOC</span>
+                            <span><i class="fas fa-calendar"></i> Mar 3, 2026</span>
+                            <span><i class="fas fa-download"></i> 98 downloads</span>
+                        </div>
+                    </div>
+                    <button type="button" class="download-btn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chemistry Section -->
+            <div class="section-header" style="margin-top: 2rem;">
+                <h3><i class="fas fa-folder-open"></i> Chemistry Materials</h3>
+                <span style="color: #ff6b35;">8 files</span>
+            </div>
+
+            <div class="materials-grid">
+                <!-- Material 5 -->
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="material-info">
+                        <h4>Organic Chemistry Notes</h4>
+                        <div class="material-meta">
+                            <span><i class="fas fa-file"></i> PDF</span>
+                            <span><i class="fas fa-calendar"></i> Mar 9, 2026</span>
+                            <span><i class="fas fa-download"></i> 178 downloads</span>
+                        </div>
+                    </div>
+                    <button type="button" class="download-btn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+
+                <!-- Material 6 -->
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="material-info">
+                        <h4>Organic Chemistry Reactions</h4>
+                        <div class="material-meta">
+                            <span><i class="fas fa-clock"></i> 52 mins</span>
+                            <span><i class="fas fa-calendar"></i> Mar 7, 2026</span>
+                            <span><i class="fas fa-eye"></i> 134 views</span>
+                        </div>
+                    </div>
+                    <button type="button" class="download-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Access Section -->
+        <div class="quick-access">
+            <h4><i class="fas fa-bolt" style="color: #ff6b35;"></i> Quick Access</h4>
+            <div class="quick-items">
+                <div class="quick-item">
+                    <i class="fas fa-star"></i>
+                    <span>Favourites</span>
+                </div>
+                <div class="quick-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Recently Viewed</span>
+                </div>
+                <div class="quick-item">
+                    <i class="fas fa-download"></i>
+                    <span>Downloads</span>
+                </div>
+                <div class="quick-item">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Saved for Later</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/portal.js"></script>
+</body>
+</html>

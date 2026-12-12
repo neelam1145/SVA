@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore classrooms, physics/chemistry/biology labs, reference library, and campus facilities at Science Vision Academy, Ambikapur.">
+    <meta property="og:title" content="Gallery - Science Vision Academy">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <title>Gallery - Science Vision Academy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== GALLERY PAGE SPECIFIC STYLES ===== */
+        
+        /* Page Header - Matching other pages */
+        .page-header {
+            background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .orange-accent {
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            padding: 4rem 5%;
+            background: #f7f9fc;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #0a2463;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section-title span {
+            color: #ff6b35;
+            border-bottom: 3px solid #ff6b35;
+            padding-bottom: 5px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Category Tabs */
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: white;
+            border: 2px solid #eef2f6;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(10,36,99,0.9));
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-overlay h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        .modal-caption {
+            color: white;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            padding: 1rem;
+        }
+        
+        .modal-prev {
+            left: -50px;
+        }
+        
+        .modal-next {
+            right: -50px;
+        }
+        
+        /* Virtual Tour Section */
+        .virtual-tour {
+            padding: 4rem 5%;
+            background: white;
+            text-align: center;
+        }
+        
+        .tour-container {
+            max-width: 800px;
+            margin: 2rem auto 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .tour-placeholder {
+            background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%);
+            padding: 4rem;
+            color: white;
+        }
+        
+        .tour-placeholder i {
+            font-size: 5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .tour-placeholder p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .tour-btn {
+            background: #ff6b35;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .tour-btn:hover {
+            background: white;
+            color: #0a2463;
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .modal-prev {
+                left: 10px;
+            }
+            
+            .modal-next {
+                right: 10px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+@media screen and (max-width: 480px) {
+    /* General Layout */
+    body {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .nav-menu li {
+        margin: 0.2rem;
+    }
+    
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Cards & Grids */
+    .stats-grid,
+    .summary-cards,
+    .info-cards,
+    .dashboard-grid,
+    .notice-grid,
+    .materials-grid,
+    .payment-options,
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 0.8rem;
+    }
+    
+    /* Tables */
+    .attendance-table,
+    .marks-table,
+    .students-table,
+    .fee-table,
+    .test-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .attendance-table th,
+    .attendance-table td,
+    .marks-table th,
+    .marks-table td,
+    .students-table th,
+    .students-table td,
+    .fee-table th,
+    .fee-table td,
+    .test-table th,
+    .test-table td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Forms */
+    .filter-section,
+    .doubt-form,
+    .payment-form,
+    .ask-doubt-section {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .filter-group,
+    .form-group {
+        width: 100%;
+    }
+    
+    .filter-group select,
+    .filter-group input,
+    .form-group select,
+    .form-group input,
+    .form-group textarea,
+    .search-box input,
+    .date-picker {
+        width: 100%;
+        padding: 0.6rem;
+    }
+    
+    /* Buttons */
+    .action-buttons,
+    .reply-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .save-btn,
+    .reset-btn,
+    .preview-btn,
+    .send-btn,
+    .cancel-btn,
+    .download-btn,
+    .export-btn,
+    .pay-btn,
+    .ask-btn,
+    .login-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Calendar */
+    .calendar-grid {
+        gap: 2px;
+    }
+    
+    .calendar-day {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    .weekday {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    /* Doubt Cards */
+    .doubt-card,
+    .notice-card,
+    .class-card,
+    .course-card,
+    .faculty-card,
+    .topper-card {
+        padding: 1rem;
+    }
+    
+    .doubt-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .student-badge {
+        width: 100%;
+    }
+    
+    .doubt-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    /* Timetable */
+    .timetable-grid {
+        grid-template-columns: 60px repeat(6, 1fr);
+        font-size: 0.7rem;
+    }
+    
+    .time-slot,
+    .grid-header,
+    .class-cell {
+        padding: 0.3rem;
+    }
+    
+    .class-cell .subject-name {
+        font-size: 0.7rem;
+    }
+    
+    .class-cell .class-name,
+    .class-cell .room-no {
+        font-size: 0.6rem;
+    }
+    
+    /* Faculty Info */
+    .faculty-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .faculty-avatar {
+        margin: 0 auto;
+    }
+    
+    .week-info {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    /* Student Info */
+    .student-info-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-btns {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    /* Progress Bars */
+    .subject-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .subject-label {
+        width: 100%;
+    }
+    
+    .progress-bar {
+        width: 100%;
+    }
+    
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .page-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Notice Board */
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .notice-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Fee Payment */
+    .payment-card {
+        padding: 1rem;
+    }
+    
+    .payment-card i {
+        font-size: 2rem;
+    }
+    
+    /* Test Reports */
+    .filter-tabs {
+        flex-direction: column;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Marks Input */
+    .marks-input {
+        width: 60px;
+    }
+    
+    /* Login Page */
+    .login-card {
+        padding: 1rem;
+    }
+    
+    .login-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+    }
+    
+    .demo-credentials {
+        padding: 1rem;
+    }
+    
+    /* Icons and Text */
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 360px) {
+    .nav-menu a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    
+    .stat-card {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .stat-details h3 {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Navigation - Same as Homepage -->
+    <div class="notification-bar">
+        <div class="notification-content">
+            <span><i class="fas fa-bullhorn" aria-hidden="true"></i> 2026–27 Admissions Open (Class 6–12 &amp; Entrances) &bull; Free Demo: <a href="tel:9669608490">9669608490</a></span>
+        </div>
+    </div>
+    <div class="sva-utility-bar">
+        <div class="sva-utility-links">
+            <a href="student-login.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+            <a href="tel:9669608490"><i class="fas fa-phone-alt"></i> 9669608490</a>
+        </div>
+        <a href="contact.html" class="sva-utility-loc"><i class="fas fa-map-marker-alt"></i> Gandhinagar, Ambikapur</a>
+    </div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../assets/logo.jpg" decoding="async" alt="Science Vision Academy Logo">
+                <span class="academy-name">Science Vision Academy</span>
+            </div>
+            <ul class="nav-menu" id="primary-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <a href="about.html" class="nav-dropdown-toggle">About <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="about.html">About Academy</a></li>
+                        <li><a href="faculty.html">Our Faculty</a></li>
+                        <li><a href="gallery.html">Campus Gallery</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="courses.html" class="nav-dropdown-toggle">Courses <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="courses.html">All Courses</a></li>
+                        <li><a href="courses.html#school-courses">Class 6–12 Science</a></li>
+                        <li><a href="courses.html#competitive-courses">CUET, PAT, PET, PPT, PPHT</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="../index.html#study-resources" class="nav-dropdown-toggle">Resources <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/api/public/resources/physics-notes.pdf" download>Free PDF Notes</a></li>
+                        <li><a href="/api/public/resources/question-papers.pdf" download>Practice Papers</a></li>
+                        <li><a href="/api/public/resources/formula-sheet.pdf" download>Formula Sheets</a></li>
+                        <li><a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer">YouTube Lectures</a></li>
+                    </ul>
+                </li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="student-login.html" class="login-btn">Login</a></li>
+            </ul>
+            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>Our Gallery</h1>
+            <div class="orange-accent"></div>
+            <p>Take a virtual tour of Science Vision Academy</p>
+        </section>
+
+        <!-- Gallery Tabs -->
+        <section class="gallery-section">
+            <h2 class="section-title">Campus <span>Highlights</span></h2>
+            <p class="section-subtitle">Explore our infrastructure and learning environment</p>
+            
+            <div class="gallery-tabs">
+                <button type="button" class="tab-btn active" data-filter="all">All Photos</button>
+                <button type="button" class="tab-btn" data-filter="classroom">Classrooms</button>
+                <button type="button" class="tab-btn" data-filter="lab">Laboratories</button>
+                <button type="button" class="tab-btn" data-filter="library">Library</button>
+                <button type="button" class="tab-btn" data-filter="building">Building</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Classroom 1 -->
+                <div class="gallery-item" data-category="classroom" data-index="0" tabindex="0" role="button" aria-label="View Main Classroom">
+                    <img src="../assets/gallery/classroom.jpg" loading="lazy" decoding="async" alt="Main Classroom">
+                    <div class="gallery-overlay">
+                        <h4>Main Classroom</h4>
+                        <p>Spacious and well-lit</p>
+                    </div>
+                </div>
+                
+                <!-- Classroom 2 -->
+                <div class="gallery-item" data-category="classroom" data-index="1" tabindex="0" role="button" aria-label="View Lecture Hall">
+                    <img src="../assets/gallery/lecture-hall.jpg" loading="lazy" decoding="async" alt="Lecture Hall">
+                    <div class="gallery-overlay">
+                        <h4>Lecture Hall</h4>
+                        <p>Modern teaching setup</p>
+                    </div>
+                </div>
+                
+                <!-- Lab 1 -->
+                <div class="gallery-item" data-category="lab" data-index="2" tabindex="0" role="button" aria-label="View Physics Laboratory">
+                    <img src="../assets/gallery/physics-lab.jpg" loading="lazy" decoding="async" alt="Physics Lab">
+                    <div class="gallery-overlay">
+                        <h4>Physics Laboratory</h4>
+                        <p>Fully equipped for experiments</p>
+                    </div>
+                </div>
+                
+                <!-- Lab 2 -->
+                <div class="gallery-item" data-category="lab" data-index="3" tabindex="0" role="button" aria-label="View Chemistry Laboratory">
+                    <img src="../assets/gallery/chemistry-lab.jpg" loading="lazy" decoding="async" alt="Chemistry Lab">
+                    <div class="gallery-overlay">
+                        <h4>Chemistry Laboratory</h4>
+                        <p>Modern equipment and safety</p>
+                    </div>
+                </div>
+                
+                <!-- Library -->
+                <div class="gallery-item" data-category="library" data-index="4" tabindex="0" role="button" aria-label="View Reference Library">
+                    <img src="../assets/gallery/library.jpg" loading="lazy" decoding="async" alt="Library">
+                    <div class="gallery-overlay">
+                        <h4>Reference Library</h4>
+                        <p>Wide collection of books</p>
+                    </div>
+                </div>
+                
+                <!-- Building -->
+                <div class="gallery-item" data-category="building" data-index="5" tabindex="0" role="button" aria-label="View Academy Building">
+                    <img src="../assets/gallery/building.jpg" loading="lazy" decoding="async" alt="Academy Building">
+                    <div class="gallery-overlay">
+                        <h4>Academy Building</h4>
+                        <p>Backside Holy Cross School, Gandhinagar</p>
+                    </div>
+                </div>
+                
+                <!-- Classroom 3 -->
+                <div class="gallery-item" data-category="classroom" data-index="6" tabindex="0" role="button" aria-label="View Smart Classroom">
+                    <img src="../assets/gallery/smart-classroom.jpg" loading="lazy" decoding="async" alt="Smart Classroom">
+                    <div class="gallery-overlay">
+                        <h4>Smart Classroom</h4>
+                        <p>Digital learning enabled</p>
+                    </div>
+                </div>
+                
+                <!-- Lab 3 -->
+                <div class="gallery-item" data-category="lab" data-index="7" tabindex="0" role="button" aria-label="View Biology Laboratory">
+                    <img src="../assets/gallery/biology-lab.jpg" loading="lazy" decoding="async" alt="Biology Lab">
+                    <div class="gallery-overlay">
+                        <h4>Biology Laboratory</h4>
+                        <p>Microscopes and specimens</p>
+                    </div>
+                </div>
+                
+                <!-- Common Area -->
+                <div class="gallery-item" data-category="building" data-index="8" tabindex="0" role="button" aria-label="View Student Common Area">
+                    <img src="../assets/gallery/common-area.jpg" loading="lazy" decoding="async" alt="Common Area">
+                    <div class="gallery-overlay">
+                        <h4>Student Common Area</h4>
+                        <p>Relax and discuss</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Virtual Tour Section -->
+        <section class="virtual-tour">
+            <h2 class="section-title">Virtual <span>Campus Tour</span></h2>
+            <p class="section-subtitle">Experience Science Vision Academy from anywhere</p>
+            
+            <div class="tour-container">
+                <div class="tour-placeholder">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Tour Coming Soon</h3>
+                    <p>We're preparing a complete video walkthrough of our campus. Visit us in person for now!</p>
+                    <a href="contact.html" class="tour-btn">Schedule a Visit</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" style="background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%); color: white; padding: 4rem 5%; text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Visit Our <span style="color: #ff6b35;">Campus Today</span></h2>
+            <p style="margin-bottom: 1rem;">Backside Holy Cross School, Gandhinagar Ambikapur</p>
+            <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">9669608490 | 9399248499</p>
+            <a href="contact.html" style="background: #ff6b35; color: white; padding: 1rem 2.5rem; border-radius: 5px; text-decoration: none; font-weight: 600; display: inline-block;">Get Directions</a>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close" tabindex="0" role="button" aria-label="Close image preview">&times;</span>
+        <span class="modal-nav modal-prev" tabindex="0" role="button" aria-label="Previous image">&#10094;</span>
+        <span class="modal-nav modal-next" tabindex="0" role="button" aria-label="Next image">&#10095;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Gallery Image">
+            <div class="modal-caption" id="modalCaption"></div>
+        </div>
+    </div>
+
+    <!-- Footer - Same as Homepage -->
+    <!-- FOOTER - UPDATED -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <img src="../assets/logo.jpg" loading="lazy" decoding="async" alt="Science Vision Academy" class="footer-logo">
+            <h4>Science Vision Academy</h4>
+            <p>Excellence in Science Education</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="results.html">Results</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
+            <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
+            <p><i class="fas fa-phone"></i> Faculty: 91654 25161</p>
+            <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/919669608490" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur, and classes starting soon in Udaipur.</p>
+        <p class="contact-highlight">Admissions Open: Call 9669608490</p>
+    </div>
+</footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/gallery.js"></script>
+</body>
+</html>

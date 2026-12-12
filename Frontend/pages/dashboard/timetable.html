@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Table - Student Dashboard | Science Vision Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            display: flex;
+        }
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .sidebar-header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-header img {
+            width: 80px;
+            margin-bottom: 1rem;
+            background: white;
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .student-info {
+            background: rgba(255,255,255,0.1);
+            margin: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .student-info i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+        .nav-menu {
+            list-style: none;
+            padding: 1rem;
+        }
+        .nav-menu li {
+            margin: 0.5rem 0;
+        }
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #ff6b35;
+        }
+        .logout-btn {
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            flex: 1;
+        }
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .timetable-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        .back-link {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        h2 {
+            color: #0a2463;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        th {
+            background: #0a2463;
+            color: white;
+            padding: 1rem;
+        }
+        td {
+            border: 1px solid #eef2f6;
+            padding: 1rem;
+            text-align: center;
+        }
+        .time {
+            font-weight: 600;
+            color: #0a2463;
+        }
+        .subject {
+            font-weight: 600;
+        }
+        .teacher {
+            color: #ff6b35;
+            font-size: 0.9rem;
+        }
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+@media screen and (max-width: 480px) {
+    /* General Layout */
+    body {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .nav-menu li {
+        margin: 0.2rem;
+    }
+    
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Cards & Grids */
+    .stats-grid,
+    .summary-cards,
+    .info-cards,
+    .dashboard-grid,
+    .notice-grid,
+    .materials-grid,
+    .payment-options,
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 0.8rem;
+    }
+    
+    /* Tables */
+    .attendance-table,
+    .marks-table,
+    .students-table,
+    .fee-table,
+    .test-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .attendance-table th,
+    .attendance-table td,
+    .marks-table th,
+    .marks-table td,
+    .students-table th,
+    .students-table td,
+    .fee-table th,
+    .fee-table td,
+    .test-table th,
+    .test-table td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Forms */
+    .filter-section,
+    .doubt-form,
+    .payment-form,
+    .ask-doubt-section {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .filter-group,
+    .form-group {
+        width: 100%;
+    }
+    
+    .filter-group select,
+    .filter-group input,
+    .form-group select,
+    .form-group input,
+    .form-group textarea,
+    .search-box input,
+    .date-picker {
+        width: 100%;
+        padding: 0.6rem;
+    }
+    
+    /* Buttons */
+    .action-buttons,
+    .reply-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .save-btn,
+    .reset-btn,
+    .preview-btn,
+    .send-btn,
+    .cancel-btn,
+    .download-btn,
+    .export-btn,
+    .pay-btn,
+    .ask-btn,
+    .login-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Calendar */
+    .calendar-grid {
+        gap: 2px;
+    }
+    
+    .calendar-day {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    .weekday {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    /* Doubt Cards */
+    .doubt-card,
+    .notice-card,
+    .class-card,
+    .course-card,
+    .faculty-card,
+    .topper-card {
+        padding: 1rem;
+    }
+    
+    .doubt-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .student-badge {
+        width: 100%;
+    }
+    
+    .doubt-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    /* Timetable */
+    .timetable-grid {
+        grid-template-columns: 60px repeat(6, 1fr);
+        font-size: 0.7rem;
+    }
+    
+    .time-slot,
+    .grid-header,
+    .class-cell {
+        padding: 0.3rem;
+    }
+    
+    .class-cell .subject-name {
+        font-size: 0.7rem;
+    }
+    
+    .class-cell .class-name,
+    .class-cell .room-no {
+        font-size: 0.6rem;
+    }
+    
+    /* Faculty Info */
+    .faculty-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .faculty-avatar {
+        margin: 0 auto;
+    }
+    
+    .week-info {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    /* Student Info */
+    .student-info-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-btns {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    /* Progress Bars */
+    .subject-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .subject-label {
+        width: 100%;
+    }
+    
+    .progress-bar {
+        width: 100%;
+    }
+    
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .page-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Notice Board */
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .notice-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Fee Payment */
+    .payment-card {
+        padding: 1rem;
+    }
+    
+    .payment-card i {
+        font-size: 2rem;
+    }
+    
+    /* Test Reports */
+    .filter-tabs {
+        flex-direction: column;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Marks Input */
+    .marks-input {
+        width: 60px;
+    }
+    
+    /* Login Page */
+    .login-card {
+        padding: 1rem;
+    }
+    
+    .login-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+    }
+    
+    .demo-credentials {
+        padding: 1rem;
+    }
+    
+    /* Icons and Text */
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 360px) {
+    .nav-menu a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    
+    .stat-card {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .stat-details h3 {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="../../assets/logo.jpg" alt="Science Vision Academy">
+            <h3>Science Vision Academy</h3>
+            <p>Student Dashboard</p>
+        </div>
+        <div class="student-info">
+            <i class="fas fa-user-circle"></i>
+            <h4>Loading...</h4>
+            <p>Reg No: —</p>
+            <p>Batch: —</p>
+        </div>
+     <ul class="nav-menu">
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="timetable.html" class="active">Time Table</a></li>
+    <li><a href="test-reports.html">Test Reports</a></li>
+    <li><a href="study-material.html">Study Material</a></li>
+    <li><a href="doubt-section.html">Doubt Section</a></li>
+    <li><a href="fee-payment.html">Fee Payment</a></li>
+    <li><a href="notice-board.html">Notice Board</a></li>
+    <li><a href="syllabus.html">Syllabus</a></li>
+    <li class="logout-btn"><a href="../student-login.html">Logout</a></li>
+</ul>
+    </div>
+    <div class="main-content">
+        <div class="top-bar">
+            <h2>Class Time Table</h2>
+            <a href="index.html" class="back-link">← Back</a>
+        </div>
+        <div class="timetable-container">
+            <h2>Batch A - Morning (12th PCM)</h2>
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                    <th>Saturday</th>
+                </tr>
+                <tr>
+                    <td class="time">6:00 - 7:00</td>
+                    <td><span class="subject">Physics</span><br><span class="teacher">Dr. Rajesh</span></td>
+                    <td><span class="subject">Chemistry</span><br><span class="teacher">Mrs. Priya</span></td>
+                    <td><span class="subject">Maths</span><br><span class="teacher">Mr. Amit</span></td>
+                    <td><span class="subject">Biology</span><br><span class="teacher">Dr. Sneha</span></td>
+                    <td><span class="subject">Physics</span><br><span class="teacher">Dr. Rajesh</span></td>
+                    <td><span class="subject">Chemistry</span><br><span class="teacher">Mrs. Priya</span></td>
+                </tr>
+                <tr>
+                    <td class="time">7:00 - 8:00</td>
+                    <td><span class="subject">Chemistry</span><br><span class="teacher">Mrs. Priya</span></td>
+                    <td><span class="subject">Maths</span><br><span class="teacher">Mr. Amit</span></td>
+                    <td><span class="subject">Physics</span><br><span class="teacher">Dr. Rajesh</span></td>
+                    <td><span class="subject">Chemistry</span><br><span class="teacher">Mrs. Priya</span></td>
+                    <td><span class="subject">Maths</span><br><span class="teacher">Mr. Amit</span></td>
+                    <td><span class="subject">Biology</span><br><span class="teacher">Dr. Sneha</span></td>
+                </tr>
+                <tr style="background: #fff8f5;">
+                    <td class="time">8:00 - 9:00</td>
+                    <td colspan="6" style="color: #ff6b35; font-weight: 600;">BREAKFAST BREAK</td>
+                </tr>
+                <tr>
+                    <td class="time">9:00 - 10:00</td>
+                    <td><span class="subject">Maths</span><br><span class="teacher">Mr. Amit</span></td>
+                    <td><span class="subject">Biology</span><br><span class="teacher">Dr. Sneha</span></td>
+                    <td><span class="subject">Chemistry</span><br><span class="teacher">Mrs. Priya</span></td>
+                    <td><span class="subject">Physics</span><br><span class="teacher">Dr. Rajesh</span></td>
+                    <td><span class="subject">Biology</span><br><span class="teacher">Dr. Sneha</span></td>
+                    <td><span class="subject">Maths</span><br><span class="teacher">Mr. Amit</span></td>
+                </tr>
+                <tr>
+                    <td class="time">10:00 - 11:00</td>
+                    <td><span class="subject">Biology</span><br><span class="teacher">Dr. Sneha</span></td>
+                    <td><span class="subject">Physics</span><br><span class="teacher">Dr. Rajesh</span></td>
+                    <td><span class="subject">Maths</span><br><span class="teacher">Mr. Amit</span></td>
+                    <td><span class="subject">Chemistry</span><br><span class="teacher">Mrs. Priya</span></td>
+                    <td><span class="subject">Physics</span><br><span class="teacher">Dr. Rajesh</span></td>
+                    <td><span class="subject">Chemistry</span><br><span class="teacher">Mrs. Priya</span></td>
+                </tr>
+            </table>
+            <p style="margin-top: 2rem; color: #4a5568;"><i class="fas fa-info-circle" style="color: #ff6b35;"></i> Sunday is holiday</p>
+        </div>
+    </div>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Science Vision Academy in Ambikapur offers offline coaching for Class 6-12, CUET, Pre-Nursing, PAT, PET, PPT, and PPHT with experienced faculty and weekly tests.">
+    <meta property="og:title" content="Science Vision Academy - Best Science & Competitive Coaching in Ambikapur">
+    <meta property="og:description" content="Offline Science & Competitive Exam Coaching in Gandhinagar, Ambikapur. Admissions open for 2026-27.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Science Vision Academy - Best Coaching in Ambikapur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .recent-updates { padding: 4rem 5%; background: #f7f9fc; }
+        .updates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 2rem auto 0; }
+        .update-card { background: white; padding: 1.5rem; border-radius: 14px; box-shadow: 0 5px 15px rgba(0,0,0,0.06); border-left: 4px solid #c23b0d; }
+        .update-date { color: #c23b0d; font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600; }
+        .update-card h4 { color: #0a2463; margin-bottom: 0.5rem; }
+        .update-card p { color: #4a5568; font-size: 0.95rem; }
+
+        .study-resources { padding: 4rem 5%; background: white; }
+        .resources-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1200px; margin: 2rem auto 0; }
+        .resource-card { background: #f7f9fc; padding: 2rem 1.5rem; border-radius: 15px; text-align: center; transition: 0.3s; border: 1.5px solid #e2e8f0; }
+        .resource-card:hover { transform: translateY(-5px); border-color: #c23b0d; box-shadow: 0 10px 25px rgba(10,36,99,0.08); }
+        .resource-card i { font-size: 2.5rem; color: #c23b0d; margin-bottom: 1rem; }
+        .resource-card h4 { color: #0a2463; margin-bottom: 0.5rem; }
+        .resource-card p { color: #4a5568; font-size: 0.9rem; margin-bottom: 1rem; }
+        .btn-download { display: inline-block; padding: 0.55rem 1.25rem; background: #0a2463; color: white; text-decoration: none; border-radius: 50px; font-size: 0.9rem; font-weight: 600; }
+        .btn-download:hover { background: #c23b0d; }
+
+        .student-reviews { padding: 4rem 5%; background: linear-gradient(135deg, #0a2463, #1a3a8c); color: white; }
+        .reviews-slider { max-width: 800px; margin: 2rem auto 0; position: relative; overflow: hidden; }
+        .reviews-container { display: flex; transition: transform 0.5s ease; }
+        .review-card { min-width: 100%; padding: 2rem; text-align: center; }
+        .review-card i { font-size: 2rem; color: #fdba74; margin-bottom: 1rem; }
+        .review-text { font-size: 1.08rem; line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; }
+        .review-author { font-weight: 600; color: #fdba74; font-size: 1.1rem; }
+        .review-course { font-size: 0.9rem; opacity: 0.9; }
+        .review-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+        .dot { width: 14px; height: 14px; background: rgba(255,255,255,0.35); border-radius: 50%; cursor: pointer; }
+        .dot.active { background: #facc15; width: 28px; border-radius: 6px; }
+
+        .products-section { padding: 4rem 5%; background: white; }
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1200px; margin: 2rem auto 0; }
+        .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border: 1.5px solid #e2e8f0; }
+        .product-image { height: 150px; background: linear-gradient(135deg, #0a2463, #1a3a8c); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; }
+        .product-info { padding: 1.4rem; text-align: center; }
+        .product-info h4 { color: #0a2463; margin-bottom: 0.5rem; }
+        .product-info p { color: #4a5568; font-size: 0.9rem; margin-bottom: 0.9rem; }
+        .product-price { font-size: 1.3rem; font-weight: 700; color: #c23b0d; margin-bottom: 0.9rem; }
+        .btn-buy { display: inline-block; padding: 0.6rem 1.5rem; background: #c23b0d; color: white; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; }
+        .btn-buy:hover { background: #a9320a; }
+
+        .scholarship-section { padding: 4rem 5%; background: #f7f9fc; text-align: center; }
+        .scholarship-container { max-width: 820px; margin: 0 auto; }
+        .scholarship-card { background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 8px 24px rgba(10,36,99,0.08); margin-top: 1.5rem; border: 2px solid #c23b0d; }
+        .scholarship-card i { font-size: 2.8rem; color: #c23b0d; margin-bottom: 0.8rem; }
+        .btn-scholarship { display: inline-block; padding: 0.9rem 2.2rem; background: #0a2463; color: white; text-decoration: none; border-radius: 50px; font-weight: 600; margin-top: 1rem; }
+        .btn-scholarship:hover { background: #c23b0d; }
+
+        @media (max-width: 900px) {
+            .updates-grid, .resources-grid, .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .updates-grid, .resources-grid, .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Top Admissions Banner -->
+    <div class="notification-bar">
+        <div class="notification-content">
+            <span><i class="fas fa-bullhorn" aria-hidden="true"></i> 2026–27 Admissions Open &bull; Free Demo: <a href="tel:9669608490">9669608490</a></span>
+        </div>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <div class="sva-utility-bar">
+        <div class="sva-utility-links">
+            <a href="pages/student-login.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+            <a href="tel:9669608490"><i class="fas fa-phone-alt"></i> 9669608490</a>
+        </div>
+        <a href="pages/contact.html" class="sva-utility-loc"><i class="fas fa-map-marker-alt"></i> Gandhinagar, Ambikapur</a>
+    </div>
+
+    <!-- Primary Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="assets/logo.jpg" decoding="async" alt="Science Vision Academy Logo">
+                <span class="academy-name">Science Vision Academy</span>
+            </div>
+
+            <ul class="nav-menu" id="primary-nav">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li class="nav-dropdown">
+                    <a href="pages/about.html" class="nav-dropdown-toggle">About <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="pages/about.html">About Academy</a></li>
+                        <li><a href="pages/faculty.html">Our Faculty</a></li>
+                        <li><a href="pages/gallery.html">Campus Gallery</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="pages/courses.html" class="nav-dropdown-toggle">Courses <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="pages/courses.html">All Courses</a></li>
+                        <li><a href="pages/courses.html#school-courses">Class 6–12 Science</a></li>
+                        <li><a href="pages/courses.html#competitive-courses">CUET, PAT, PET, PPT, PPHT</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#study-resources" class="nav-dropdown-toggle">Resources <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/api/public/resources/physics-notes.pdf" download>Free PDF Notes</a></li>
+                        <li><a href="/api/public/resources/question-papers.pdf" download>Practice Papers</a></li>
+                        <li><a href="/api/public/resources/formula-sheet.pdf" download>Formula Sheets</a></li>
+                        <li><a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer">YouTube Lectures</a></li>
+                    </ul>
+                </li>
+                <li><a href="pages/results.html">Results</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+                <li><a href="pages/student-login.html" class="login-btn">Login</a></li>
+            </ul>
+
+            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Split Interactive Hero -->
+        <section class="sva-hero-modern">
+            <div class="sva-hero-grid">
+                <div>
+                    <div class="sva-hero-badge"><i class="fas fa-graduation-cap"></i> Offline Coaching in Ambikapur &bull; Expanding to Udaipur</div>
+                    <h1>Your Journey to <span>Excellence in Science</span> Starts Here</h1>
+                    <p class="sva-hero-sub">
+                        Small-batch classroom coaching at Back Gate of Holy Cross College, Gandhinagar, Ambikapur for <strong>Class 6–12, CUET (UG), Pre-Nursing, PAT, PET, PPT &amp; PPHT</strong>.
+                    </p>
+                    <div class="sva-hero-actions">
+                        <a href="#enquiry-form" class="sva-btn-orange"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Free Demo</a>
+                        <a href="pages/courses.html" class="sva-btn-outline"><i class="fas fa-book-open" aria-hidden="true"></i> View Courses</a>
+                    </div>
+                    <p style="font-size:0.9rem;color:#cbd5e1;"><i class="fas fa-map-marker-alt" style="color:#facc15;"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur &bull; Call: <strong>9669608490</strong></p>
+                </div>
+
+                <div class="sva-hero-slide-card" aria-label="Academy highlights carousel">
+                    <div class="sva-slide-tabs" role="tablist" aria-label="Highlight slides">
+                        <button type="button" class="sva-slide-tab active" role="tab" id="hero-tab-0" aria-selected="true" aria-controls="heroSlideBody">2026–27 Batches</button>
+                        <button type="button" class="sva-slide-tab" role="tab" id="hero-tab-1" aria-selected="false" aria-controls="heroSlideBody" tabindex="-1">Scholarship Exam</button>
+                        <button type="button" class="sva-slide-tab" role="tab" id="hero-tab-2" aria-selected="false" aria-controls="heroSlideBody" tabindex="-1">Cohort Results</button>
+                    </div>
+                    <div class="sva-slide-body" id="heroSlideBody" role="tabpanel" aria-labelledby="hero-tab-0"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Links Strip -->
+        <section class="sva-quick-strip">
+            <div class="sva-quick-inner">
+                <div class="sva-quick-title">Everything You Need, One Click Away:</div>
+                <div class="sva-quick-pills">
+                    <a href="pages/student-login.html" class="sva-quick-pill"><i class="fas fa-user-circle" aria-hidden="true"></i> Student &amp; Faculty Portal</a>
+                    <a href="pages/contact.html?scholarship=1" class="sva-quick-pill" data-scholarship-pill><i class="fas fa-trophy" aria-hidden="true"></i> <span>Scholarship Exam</span></a>
+                    <a href="pages/results.html" class="sva-quick-pill"><i class="fas fa-award" aria-hidden="true"></i> Past Results (2023–25)</a>
+                    <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer" class="sva-quick-pill"><i class="fab fa-youtube" aria-hidden="true"></i> Video Lectures</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Stats Band -->
+        <section class="sva-stats-band">
+            <div class="sva-stats-grid">
+                <div class="sva-stat-tile">
+                    <h3>6+ Years</h3>
+                    <p>Trusted Coaching Legacy in Ambikapur (Est. 2020)</p>
+                </div>
+                <div class="sva-stat-tile">
+                    <h3>Small Batches</h3>
+                    <p>Individual Attention for Every Student</p>
+                </div>
+                <div class="sva-stat-tile">
+                    <h3>4 Core Faculty</h3>
+                    <p>Experienced M.Sc &amp; B.Tech Subject Specialists</p>
+                </div>
+                <div class="sva-stat-tile">
+                    <h3>Weekly Tests</h3>
+                    <p>Board &amp; Competitive OMR Performance Reports</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Course Finder & Tracks -->
+        <section class="sva-courses-explorer" id="courses-explorer">
+            <div class="sva-container">
+                <div class="sva-section-head">
+                    <span class="eyebrow">Our Programs</span>
+                    <h2>Find Your Ideal <span>Learning Track</span></h2>
+                    <p>Select your class and target exam to see the recommended Science Vision Academy offline batch in Ambikapur.</p>
+                </div>
+
+                <div class="sva-finder-bar">
+                    <div>
+                        <label for="finderClass">Current Class</label>
+                        <select id="finderClass">
+                            <option value="" selected>-- Select Current Class --</option>
+                            <option value="6-8">Class 6th – 8th</option>
+                            <option value="9-10">Class 9th – 10th</option>
+                            <option value="11-12">Class 11th – 12th / Dropper</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="finderGoal">Primary Goal</label>
+                        <select id="finderGoal">
+                            <option value="" selected>-- Select Primary Goal --</option>
+                            <option value="board">School &amp; Board Exams (PCM / PCB)</option>
+                            <option value="cuet">CUET (UG) University Entrance</option>
+                            <option value="entrance">Pre-Nursing / PAT / PET / PPT / PPHT</option>
+                        </select>
+                    </div>
+                    <button type="button" id="finderBtn" class="sva-btn-orange">Recommend Batch</button>
+                </div>
+
+                <div class="sva-finder-result" id="finderResult" role="status" aria-live="polite"></div>
+
+                <div class="sva-course-modes-grid">
+                    <div class="sva-mode-card">
+                        <span class="sva-mode-tag">Classes 6–10</span>
+                        <h3>School Foundation</h3>
+                        <p>Strong conceptual base in Science &amp; Mathematics aligned with NCERT and CG Board exams.</p>
+                        <a href="pages/courses.html#school-courses" class="sva-mode-link">Explore Batch <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="sva-mode-card">
+                        <span class="sva-mode-tag">Classes 11–12</span>
+                        <h3>Senior Science (PCM / PCB)</h3>
+                        <p>Comprehensive Physics, Chemistry, Mathematics &amp; Biology classroom teaching with practical guidance.</p>
+                        <a href="pages/courses.html#school-courses" class="sva-mode-link">Explore Batch <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="sva-mode-card">
+                        <span class="sva-mode-tag">Central Universities</span>
+                        <h3>CUET (UG) Coaching</h3>
+                        <p>Domain subjects + General Test strategy with timed CBT/OMR mock papers and rank analysis.</p>
+                        <a href="pages/courses.html#competitive-courses" class="sva-mode-link">Explore Batch <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="sva-mode-card">
+                        <span class="sva-mode-tag">State Entrances</span>
+                        <h3>Pre-Nursing, PAT, PET, PPT &amp; PPHT</h3>
+                        <p>Targeted exam preparation covering previous 10-year papers, speed drills, and doubt clearing.</p>
+                        <a href="pages/courses.html#competitive-courses" class="sva-mode-link">Explore Batch <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose SVA -->
+        <section class="why-choose">
+            <h2 class="section-title">Why Choose Science Vision Academy?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Experienced Faculty</h3>
+                    <p>Dedicated M.Sc &amp; B.Tech teachers across Physics, Chemistry, Maths &amp; Biology</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Structured Timetable</h3>
+                    <p>Consistent morning and evening classroom schedules for disciplined learning</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Weekly Test Series</h3>
+                    <p>Regular board &amp; objective assessments with rank-wise performance reports</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Curated Study Material</h3>
+                    <p>Printed chapter notes, formula booklets &amp; previous-year question sets</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>1-on-1 Doubt Clinics</h3>
+                    <p>Ask doubts in class or anytime inside the online Student Portal</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h3>Easy Fee &amp; Scholarships</h3>
+                    <p>Merit fee waivers up to 50% plus secure online Razorpay fee payment</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pathway Comparison -->
+        <section class="sva-pathways-section">
+            <div class="sva-container">
+                <div class="sva-section-head">
+                    <span class="eyebrow">Academic Roadmap</span>
+                    <h2>Choose the Right <span>SVA Pathway</span></h2>
+                    <p>Clear guidance for students and parents deciding between school mastery and competitive entrance coaching.</p>
+                </div>
+                <div class="sva-pathways-grid">
+                    <div class="sva-pathway-card">
+                        <span class="sva-mode-tag">Classes 6 to 10</span>
+                        <h3 style="color:#0a2463;margin:0.6rem 0;">Foundation &amp; Board Track</h3>
+                        <p style="color:#475569;">Ideal for building early analytical confidence in Science and Maths before Class 11 stream selection.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Concept-first NCERT &amp; CG Board coverage</li>
+                            <li><i class="fas fa-check-circle"></i> Monthly parent-teacher progress updates</li>
+                            <li><i class="fas fa-check-circle"></i> Scholarship exam readiness &amp; study habits</li>
+                        </ul>
+                        <a href="pages/courses.html#school-courses" class="sva-mode-link">Explore Class 6–10 Batches <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="sva-pathway-card accent">
+                        <span class="sva-mode-tag">Classes 11, 12 &amp; Entrances</span>
+                        <h3 style="color:#0a2463;margin:0.6rem 0;">Senior Science &amp; Entrance Track</h3>
+                        <p style="color:#475569;">Designed for high Board percentages alongside CUET (UG), Pre-Nursing, PAT, PET, PPT &amp; PPHT ranks.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Dedicated PCM &amp; PCB subject faculty</li>
+                            <li><i class="fas fa-check-circle"></i> Weekly subjective + MCQ OMR test series</li>
+                            <li><i class="fas fa-check-circle"></i> 24/7 Student Portal doubt &amp; marks tracking</li>
+                        </ul>
+                        <a href="pages/courses.html#competitive-courses" class="sva-mode-link">Explore Senior &amp; Entrance Batches <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6-Step Student Journey -->
+        <section class="sva-journey-section">
+            <div class="sva-container">
+                <div class="sva-section-head">
+                    <span class="eyebrow">How It Works</span>
+                    <h2>Student's <span>6-Step Journey</span> at SVA</h2>
+                    <p>A structured, supportive academic system from your first demo session to exam day.</p>
+                </div>
+                <div class="sva-journey-grid">
+                    <div class="sva-journey-step">
+                        <span class="sva-step-num">1</span>
+                        <h4>Free Demo &amp; Counselling</h4>
+                        <p>Attend a free trial class and meet our directors for batch &amp; career guidance.</p>
+                    </div>
+                    <div class="sva-journey-step">
+                        <span class="sva-step-num">2</span>
+                        <h4>Scholarship Assessment</h4>
+                        <p>Appear in the SVA Scholarship Test to qualify for up to 50% fee reduction.</p>
+                    </div>
+                    <div class="sva-journey-step">
+                        <span class="sva-step-num">3</span>
+                        <h4>Small-Batch Classroom</h4>
+                        <p>Learn face-to-face in morning or evening batches with personal attention.</p>
+                    </div>
+                    <div class="sva-journey-step">
+                        <span class="sva-step-num">4</span>
+                        <h4>Curated Notes &amp; Sheets</h4>
+                        <p>Practice from printed modules, formula booklets, and portal PDFs.</p>
+                    </div>
+                    <div class="sva-journey-step">
+                        <span class="sva-step-num">5</span>
+                        <h4>Weekly Rank Tests</h4>
+                        <p>Track accuracy, subject averages, and class rank in your Student Dashboard.</p>
+                    </div>
+                    <div class="sva-journey-step">
+                        <span class="sva-step-num">6</span>
+                        <h4>1-on-1 Doubt Mastery</h4>
+                        <p>Resolve every conceptual gap in daily doubt clinics and portal replies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Updates -->
+        <section class="recent-updates">
+            <h2 class="section-title" style="text-align: center;">Recent <span style="color: #c23b0d;">Updates</span></h2>
+            <div class="updates-grid">
+                <div class="update-card">
+                    <div class="update-date"><i class="far fa-calendar-alt"></i> 2026–27 Academic Session</div>
+                    <h4>45-Day Intensive Board &amp; Revision Batch</h4>
+                    <p>Special focused crash batch for Class 10 and Class 12 students with daily practice tests. Limited seats!</p>
+                </div>
+                <div class="update-card">
+                    <div class="update-date"><i class="far fa-calendar-alt"></i> Morning &amp; Evening Batches</div>
+                    <h4>New Foundation Batches (Class 6–10)</h4>
+                    <p>Fresh batches with separate morning and evening timings. Book your free demo class today.</p>
+                </div>
+                <div class="update-card">
+                    <div class="update-date"><i class="far fa-calendar-alt"></i> Competitive Entrances</div>
+                    <h4>CUET, Pre-Nursing, PAT, PET &amp; PPHT</h4>
+                    <p>Targeted entrance preparation with full syllabus test series and OMR practice.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study Resources -->
+        <section class="study-resources" id="study-resources">
+            <h2 class="section-title" style="text-align: center;">Study <span style="color: #c23b0d;">Resources</span></h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>PDF Notes</h4>
+                    <p>Chapter-wise notes for all subjects</p>
+                    <a href="/api/public/resources/physics-notes.pdf" class="btn-download" download>Download Free</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-tasks"></i>
+                    <h4>Question Papers</h4>
+                    <p>Previous year papers &amp; practice sets</p>
+                    <a href="/api/public/resources/question-papers.pdf" class="btn-download" download>Download Free</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-video"></i>
+                    <h4>Video Lectures</h4>
+                    <p>Recorded classes and concept videos</p>
+                    <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer" class="btn-download">Watch Now</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-download"></i>
+                    <h4>Formula Sheets</h4>
+                    <p>Quick revision formulas for PCM</p>
+                    <a href="/api/public/resources/formula-sheet.pdf" class="btn-download" download>Download Free</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Reviews -->
+        <section class="student-reviews" aria-label="Student Reviews">
+            <h2 class="section-title" style="text-align: center; color: white;">What Our <span style="color: #facc15;">Students Say</span></h2>
+            <div class="reviews-slider">
+                <div class="reviews-container" id="reviewsContainer" aria-live="off">
+                    <div class="review-card">
+                        <i class="fas fa-quote-left" aria-hidden="true"></i>
+                        <p class="review-text">"The faculty at Science Vision Academy is exceptional! The doubt clearing sessions helped me build real confidence and score 95.8% in my 12th board exams."</p>
+                        <div class="review-author">Rahul Sharma</div>
+                        <div class="review-course">12th Science (PCM) - 95.8%</div>
+                    </div>
+                    <div class="review-card">
+                        <i class="fas fa-quote-left" aria-hidden="true"></i>
+                        <p class="review-text">"Best coaching in Ambikapur! The study material and weekly test series kept me disciplined and helped me clear CUET with a great rank."</p>
+                        <div class="review-author">Priya Patel</div>
+                        <div class="review-course">CUET Rank 1524</div>
+                    </div>
+                    <div class="review-card">
+                        <i class="fas fa-quote-left" aria-hidden="true"></i>
+                        <p class="review-text">"Small batch sizes ensure personal attention. Teachers are always approachable for doubts and numerical practice."</p>
+                        <div class="review-author">Amit Verma</div>
+                        <div class="review-course">PET Rank 3241</div>
+                    </div>
+                </div>
+                <div class="review-controls">
+                    <button type="button" id="reviewPrevBtn" class="review-ctrl-btn" aria-label="Previous student review">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i> Previous
+                    </button>
+                    <div class="review-dots" id="reviewDots" role="group" aria-label="Choose a student review"></div>
+                    <button type="button" id="reviewNextBtn" class="review-ctrl-btn" aria-label="Next student review">
+                        Next <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Products (Razorpay) -->
+        <section class="products-section">
+            <h2 class="section-title" style="text-align: center;">Our <span style="color: #c23b0d;">Products</span></h2>
+            <div id="storeCatalogBanner" style="display:none;max-width:720px;margin:1rem auto 0;padding:0.9rem 1.2rem;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;text-align:center;"></div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-book"></i></div>
+                    <div class="product-info">
+                        <h4>Printed Notes - Physics</h4>
+                        <p>Complete chapter-wise notes with solved examples</p>
+                        <div class="product-price">₹299</div>
+                        <button type="button" class="btn-buy" data-product="printed-notes-physics" data-name="Printed Notes - Physics" data-price="299" disabled>Checking availability...</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-file-alt"></i></div>
+                    <div class="product-info">
+                        <h4>Practice Papers Set</h4>
+                        <p>10 solved + 10 unsolved practice papers</p>
+                        <div class="product-price">₹199</div>
+                        <button type="button" class="btn-buy" data-product="practice-papers-set" data-name="Practice Papers Set" data-price="199" disabled>Checking availability...</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-database"></i></div>
+                    <div class="product-info">
+                        <h4>Soft Copy - Complete Bundle</h4>
+                        <p>All subjects PDF notes + question papers (Digital)</p>
+                        <div class="product-price">₹999</div>
+                        <button type="button" class="btn-buy" data-product="soft-copy-bundle" data-name="Soft Copy - Complete Bundle" data-price="999" disabled>Checking availability...</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-calculator"></i></div>
+                    <div class="product-info">
+                        <h4>Formula Booklet</h4>
+                        <p>Quick revision formula booklet for PCM</p>
+                        <div class="product-price">₹99</div>
+                        <button type="button" class="btn-buy" data-product="formula-booklet" data-name="Formula Booklet" data-price="99" disabled>Checking availability...</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scholarship -->
+        <section class="scholarship-section">
+            <div class="scholarship-container">
+                <h2>Get <span style="color:#c23b0d;">Scholarship</span> &amp; Reduce Your Fees!</h2>
+                <p style="color:#4a5568;margin-top:0.5rem;">Appear for our scholarship exam and get up to 50% fee waiver based on your performance.</p>
+                <div class="scholarship-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3 style="color:#0a2463;">SVA Scholarship Exam <span data-academic-year>2026–27</span></h3>
+                    <p style="color:#4a5568;margin-top:0.4rem;">Next Exam: <strong data-scholarship-date>Checking schedule…</strong> &bull; Eligibility: Class 6 to 12 students &bull; Instant Roll Number on Registration</p>
+                    <a href="pages/contact.html?scholarship=1" class="btn-scholarship" data-scholarship-register>View Scholarship Details</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inline Quick Callback & Enquiry Form -->
+        <section class="sva-callback-section" id="enquiry-form">
+            <div class="sva-callback-card">
+                <div>
+                    <span style="color:#c23b0d;font-weight:700;font-size:0.82rem;text-transform:uppercase;">Admissions &amp; Free Demo</span>
+                    <h2 style="color:#0a2463;font-size:1.9rem;margin:0.4rem 0 0.7rem;">Want a Call Back?</h2>
+                    <p style="color:#4a5568;margin-bottom:1.2rem;">Leave your details and our academic counsellor in Ambikapur will help you choose the right batch and schedule a free trial class.</p>
+                    <p style="color:#0a2463;font-weight:600;margin-bottom:0.4rem;"><i class="fas fa-phone-alt" style="color:#c23b0d;"></i> 9669608490 &nbsp;|&nbsp; 9399248499</p>
+                    <p style="color:#4a5568;font-size:0.9rem;"><i class="fas fa-clock" style="color:#c23b0d;"></i> Open All Days: 7:00 AM – 9:00 PM</p>
+                </div>
+                <form id="homeCallbackForm" class="sva-callback-form" novalidate>
+                    <div>
+                        <label for="cbName" class="sr-only">Student Full Name</label>
+                        <input type="text" id="cbName" placeholder="Student Name *" required minlength="2" autocomplete="name">
+                    </div>
+                    <div>
+                        <label for="cbPhone" class="sr-only">10-digit Mobile Number</label>
+                        <input type="tel" id="cbPhone" placeholder="10-digit Mobile *" pattern="[0-9]{10}" required autocomplete="tel">
+                    </div>
+                    <div>
+                        <label for="cbEmail" class="sr-only">Email Address</label>
+                        <input type="email" id="cbEmail" placeholder="Email Address *" required autocomplete="email">
+                    </div>
+                    <div>
+                        <label for="cbCourse" class="sr-only">Preferred Course</label>
+                        <select id="cbCourse" required>
+                            <option value="">Select Course *</option>
+                            <option value="class6">Class 6</option>
+                            <option value="class7">Class 7</option>
+                            <option value="class8">Class 8</option>
+                            <option value="class9">Class 9</option>
+                            <option value="class10">Class 10</option>
+                            <option value="class11">11th Science</option>
+                            <option value="class12">12th Science</option>
+                            <option value="cuet">CUET (UG)</option>
+                            <option value="nursing">Pre-Nursing</option>
+                            <option value="pat">PAT</option>
+                            <option value="pet">PET</option>
+                            <option value="ppt">PPT</option>
+                            <option value="ppht">PPHT</option>
+                        </select>
+                    </div>
+                    <div class="full">
+                        <label for="cbMessage" class="sr-only">Preferred batch timing or message (optional)</label>
+                        <textarea id="cbMessage" rows="2" placeholder="Preferred batch timing or message (optional)"></textarea>
+                    </div>
+                    <p class="sva-form-note full">What happens next: Our Ambikapur counsellor calls within 24 hours (7 AM – 9 PM) to confirm your free demo batch. By submitting, students and parents/guardians agree to our <a href="pages/privacy.html">Privacy Policy</a>.</p>
+                    <div id="homeCallbackStatus" class="full" role="status" aria-live="polite" style="display:none;padding:10px;border-radius:8px;font-size:0.9rem;"></div>
+                    <button type="submit" id="homeCallbackBtn" class="sva-btn-orange full" style="justify-content:center;">Request Call Back</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="assets/logo.jpg" loading="lazy" decoding="async" alt="Science Vision Academy" class="footer-logo">
+                <h4>Science Vision Academy</h4>
+                <p>Excellence in Science Education</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="pages/about.html">About Us</a></li>
+                    <li><a href="pages/courses.html">Courses</a></li>
+                    <li><a href="pages/faculty.html">Faculty</a></li>
+                    <li><a href="pages/gallery.html">Gallery</a></li>
+                    <li><a href="pages/results.html">Results</a></li>
+                    <li><a href="pages/student-login.html">Student Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
+                <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
+                <p><i class="fas fa-phone"></i> Faculty: 91654 25161</p>
+                <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919669608490" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur, and classes starting soon in Udaipur.</p>
+            <p><a href="pages/privacy.html" style="color:#fdba74;">Privacy Policy</a> &bull; <a href="pages/terms.html" style="color:#fdba74;">Terms &amp; Refund Policy</a> &bull; <a href="pages/accessibility.html" style="color:#fdba74;">Accessibility</a> &bull; <button type="button" class="sva-cookie-prefs-btn" data-open-cookie-prefs>Cookie Preferences</button> &bull; Content Reviewed: Dec 2026</p>
+            <p class="contact-highlight">Admissions Open: Call 9669608490</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
