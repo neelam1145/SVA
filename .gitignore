@@ -12,6 +12,8 @@ Backend/backups/
 **/.sva-recovery-*/
 **/sva-recovery-*/
 Backend/coverage/
+# SVA Pages preview output
+.pages-site/
 Backend/uploads/profile-pics/*
 Backend/uploads/receipts/*
 Backend/uploads/study-material/*
