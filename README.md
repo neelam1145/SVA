@@ -7,6 +7,7 @@ Full-stack coaching platform for **Science Vision Academy (Ambikapur)** built wi
 - `Frontend/` — Public website (`index.html`, `pages/*.html` including `privacy.html` & `terms.html`), Student/Faculty/Admin portals (`pages/dashboard/*.html`, `pages/faculty-dashboard/*.html`, `pages/admin-dashboard/*.html`), local optimized assets (`assets/`), and shared scripts/styles (`js/main.js`, `js/home.js`, `js/portal.js`, `css/style.css`, `css/ai-widget.css`).
 - `Backend/` — Express app (`server.js`), fail-fast env validator (`config/env.js`), SQLite schema (`config/db.js`), models (`models/*.js`), controllers & AI RAG/math services (`controllers/*.js`, `services/*.js`), routes (`routes/*.js`), scripts (`seed.js`, `backup-db.js`, `restore-db.js`, `verify-staging.js`), and integration + Chrome E2E tests (`tests/api.test.js`, `tests/browser.e2e.test.js`).
 - `.github/workflows/ci.yml` — Automated CI running backend integration tests and headless Chrome E2E tests on every push/PR.
+- `.github/workflows/pages.yml` — Publishes a static client preview at `https://neelam1145.github.io/SVA/`; backend-backed forms, accounts, AI, and payments are unavailable in that preview. The full application requires the deployment described in [the runbook](DEPLOYMENT_RUNBOOK.md).
 - `DEPLOYMENT_RUNBOOK.md` — Production deployment checklist, persistent volume mounts, HTTPS proxy guidance, monitoring, and rollback procedure.
 
 ## Local Development
