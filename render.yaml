@@ -6,7 +6,7 @@ services:
     runtime: image
     plan: starter
     image:
-      url: ghcr.io/<your-github-owner>/science-vision-academy:latest
+      url: ghcr.io/neelam1145/sva:latest
     autoDeployTrigger: "off"
     healthCheckPath: /api/health
     disk:
