@@ -8,7 +8,8 @@ WORKDIR /app/Backend
 RUN --mount=type=bind,source=Backend/package.json,target=/tmp/package.json \
     --mount=type=bind,source=Backend/package-lock.json,target=/tmp/package-lock.json \
     --mount=type=cache,target=/root/.npm,id=sva-build-cache \
-    cp /tmp/package*.json . && npm ci --prefer-offline --omit=dev --no-audit --no-fund
+    cp /tmp/package*.json . && npm ci --prefer-offline --omit=dev --no-audit --no-fund \
+    && npm install -g npm@latest --no-audit --no-fund && npm cache clean --force
 
 # The runtime account can write application data, but cannot rewrite source or dependencies.
 RUN --mount=type=bind,source=.,target=/src \
