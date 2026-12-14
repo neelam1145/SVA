@@ -6,4 +6,4 @@ Disallow: /pages/admin-dashboard/
 Disallow: /reception/
 Disallow: /api/
 
-Sitemap: https://sciencevisionacademy.in/sitemap.xml
+Sitemap: https://sciencevisionacademy.com/sitemap.xml
