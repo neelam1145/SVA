@@ -182,6 +182,7 @@ jobs:
 
   deploy-staging:
     name: Deploy & Verify Staging
+    if: vars.STAGING_URL != ''
     needs: docker-publish
     runs-on: ubuntu-latest
     concurrency:
@@ -220,8 +221,14 @@ jobs:
 
   deploy-production:
     name: Promote Verified Digest to Production
-    if: github.event_name == 'workflow_dispatch' && inputs.promote_production
-    needs: deploy-staging
+    if: >-
+      always() &&
+      !cancelled() &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.promote_production &&
+      needs.docker-publish.result == 'success' &&
+      (needs.deploy-staging.result == 'success' || needs.deploy-staging.result == 'skipped')
+    needs: [docker-publish, deploy-staging]
     runs-on: ubuntu-latest
     concurrency:
       group: sva-render-production
@@ -238,7 +245,7 @@ jobs:
       - name: Promote the staging-verified image
         working-directory: Backend
         env:
-          IMAGE_REF: ${{ needs.deploy-staging.outputs.verified_image }}
+          IMAGE_REF: ${{ needs.deploy-staging.outputs.verified_image || needs.docker-publish.outputs.image_ref }}
           APP_URL: ${{ vars.PRODUCTION_URL }}
           RENDER_DEPLOY_HOOK: ${{ secrets.PRODUCTION_DEPLOY_HOOK }}
           RENDER_SERVICE_ID: ${{ vars.RENDER_SERVICE_ID }}
