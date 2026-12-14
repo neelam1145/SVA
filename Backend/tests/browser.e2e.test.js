@@ -57,7 +57,10 @@ class SimpleCdpBrowser {
 
     const wsUrl = await new Promise((resolve, reject) => {
       let buf = '';
-      const timer = setTimeout(() => reject(new Error('Timed out waiting for Chrome DevTools WS URL')), 10000);
+      const timer = setTimeout(() => {
+        try { this.proc?.kill(); } catch {}
+        reject(new Error('Timed out waiting for Chrome DevTools WS URL'));
+      }, 30000);
       this.proc.stderr.on('data', (chunk) => {
         buf += chunk.toString('utf8');
         const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
