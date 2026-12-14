@@ -9,7 +9,7 @@ RUN --mount=type=bind,source=Backend/package.json,target=/tmp/package.json \
     --mount=type=bind,source=Backend/package-lock.json,target=/tmp/package-lock.json \
     --mount=type=cache,target=/root/.npm,id=sva-build-cache \
     cp /tmp/package*.json . && npm ci --prefer-offline --omit=dev --no-audit --no-fund \
-    && npm install -g npm@latest --no-audit --no-fund && npm cache clean --force
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
 # The runtime account can write application data, but cannot rewrite source or dependencies.
 RUN --mount=type=bind,source=.,target=/src \
