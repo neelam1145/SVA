@@ -1,5 +1,7 @@
 FROM node:22-slim
 
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app/Backend
 
 # Reuse only npm's content cache. npm ci still verifies the lockfile on every install.
