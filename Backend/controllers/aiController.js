@@ -515,7 +515,7 @@ async function localSmartAssistant(message, history, snapshot) {
   // 5. Academic study doubt check when user clearly asks a concept question (e.g. "Why...", "Explain...", "Difference between...")
   const looksLikeConceptQuestion =
     /\b(law|theorem|equation|formula|reaction|principle|rule|process|mechanism|effect|difference between|what is|why does|how does|define|explain)\b/i.test(low) &&
-    !/(academy|sva|coaching|ambikapur|udaipur|fee|course|batch|faculty|scholarship|portal|admission|topper|result|lab|hostel|timing)/i.test(low);
+    !/(academy|sva|coaching|ambikapur|udaipur|fee|course|batch|faculty|scholarship|portal|admission|topper|result|lab|hostel|timing|contact|email|phone|call|address|location|hours|open|demo|trial|store|booklet|bundle)/i.test(low);
 
   if (looksLikeConceptQuestion) {
     const studyHits = searchKnowledgeCorpus(ctx.effectiveQuery, snapshot, {
