@@ -36,7 +36,7 @@ export function ensureSeeded() {
     const admin = UserModel.create({
       regNo: String(process.env.BOOTSTRAP_ADMIN_REG || 'ADM001').trim(),
       name: String(process.env.BOOTSTRAP_ADMIN_NAME || 'Academy Administrator').trim(),
-      email: String(process.env.BOOTSTRAP_ADMIN_EMAIL || 'admin@sciencevisionacademy.in').trim(),
+      email: String(process.env.BOOTSTRAP_ADMIN_EMAIL || 'support@sciencevisionacademy.com').trim(),
       phone: String(process.env.BOOTSTRAP_ADMIN_PHONE || '9669608490').trim(),
       passwordHash: bcrypt.hashSync(adminPassRaw, 10),
       role: 'admin',
@@ -115,7 +115,7 @@ export function ensureSeeded() {
   const admin = UserModel.create({
     regNo: 'ADM001',
     name: 'Mr. Ravindra Kumar Sahu (Director)',
-    email: 'admin@sciencevisionacademy.in',
+    email: 'support@sciencevisionacademy.com',
     phone: '9669608490',
     passwordHash: adminPass,
     role: 'admin',
@@ -126,7 +126,7 @@ export function ensureSeeded() {
   const faculty1 = UserModel.create({
     regNo: 'FAC001',
     name: 'Mr. Bhupesh Kumar Sahu',
-    email: 'bhupesh@sciencevisionacademy.in',
+    email: 'bhupesh@sciencevisionacademy.com',
     phone: '9165425161',
     passwordHash: facultyPass,
     role: 'faculty',
@@ -138,7 +138,7 @@ export function ensureSeeded() {
   const faculty2 = UserModel.create({
     regNo: 'FAC002',
     name: 'Ms. Priya Singh Rajput',
-    email: 'priya@sciencevisionacademy.in',
+    email: 'priya@sciencevisionacademy.com',
     phone: '9399248499',
     passwordHash: facultyPass,
     role: 'faculty',
@@ -180,7 +180,7 @@ export function ensureSeeded() {
   UserModel.create({
     regNo: 'REC001',
     name: 'Ms. Neha Tiwari (Front Desk)',
-    email: 'reception@sciencevisionacademy.in',
+    email: 'reception@sciencevisionacademy.com',
     phone: '9669608491',
     passwordHash: receptionPass,
     role: 'reception',

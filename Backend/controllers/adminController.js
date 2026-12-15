@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { getDbPath } from '../config/db.js';
@@ -15,11 +14,8 @@ import { ScholarshipModel } from '../models/Scholarship.js';
 import { UserModel } from '../models/User.js';
 import { createTempSqliteSnapshot } from '../scripts/backup-db.js';
 import { pruneExpiredLogs } from '../scripts/prune-logs.js';
-import { PRODUCT_CATALOG } from './paymentController.js';
+import { listStoreProducts } from '../utils/productCatalog.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const productsAssetsDir = path.resolve(__dirname, '../assets/products');
 
 const createUserSchema = z.object({
   regNo: z.string().trim().min(3).max(40),
@@ -220,14 +216,15 @@ export function pruneLogsMaintenance(_req, res) {
   });
 }
 
-export function getOperationalReadiness(_req, res) {
+export async function getOperationalReadiness(_req, res) {
   const dbPath = getDbPath();
   const backupDir = getBackupDir(dbPath);
   const offsiteDir = getOffsiteBackupDir();
   const hasSyncToken = String(process.env.BACKUP_SYNC_TOKEN || '').trim().length >= 32;
-  const missingProductPdfs = Object.keys(PRODUCT_CATALOG).filter(
-    (slug) => !fs.existsSync(path.join(productsAssetsDir, `${slug}.pdf`))
-  );
+  const products = await listStoreProducts();
+  const missingProductPdfs = products
+    .filter((product) => !product.hasPdf)
+    .map((product) => product.slug);
 
   return res.json({
     readiness: {

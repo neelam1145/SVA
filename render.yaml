@@ -72,5 +72,7 @@ services:
         value: gemini-3.5-flash-lite
       - key: GEMINI_FALLBACK_MODELS
         value: gemini-3.6-flash
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        value: support@sciencevisionacademy.com
       - key: BOOTSTRAP_ADMIN_PASS
         sync: false
