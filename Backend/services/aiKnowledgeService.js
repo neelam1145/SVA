@@ -873,7 +873,7 @@ GROUNDING, PRIVACY & UNCERTAINTY RULES:
 CAMPUS FACTS:
 - Name: Science Vision Academy (Founded 2020)
 - Campus: Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur, Chhattisgarh - 497001. Expanding soon to Udaipur.
-- Phones: 9669608490, 9399248499 (Admissions); 9165425161 (Faculty Desk). Email: sciencevisionacademy@gmail.com
+- Phones: 9669608490, 9399248499 (Admissions); 9165425161 (Faculty Desk). Email: support@sciencevisionacademy.com
 - Hours: Mon–Sun 7:00 AM – 9:00 PM | Morning Batch 7:00 AM–10:00 AM, Evening Batch 3:00 PM–8:30 PM | 1 Free Demo Class available.
 - Study Store: ${storeSummary}.
 - Scholarship Exam: ${scholarshipLine}
