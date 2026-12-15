@@ -198,7 +198,7 @@ export async function streamProductFulfillmentPdf(res, payment) {
     .fillColor('#718096')
     .fontSize(9)
     .text(
-      'Science Vision Academy • Back Gate of Holy Cross College, Gandhinagar, Ambikapur • Phone: 9669608490',
+      'Science Vision Academy • Back Gate of Holy Cross College, Gandhinagar, Ambikapur • Phone: 9669608490 | 9399248499 • Email: support@sciencevisionacademy.com',
       50,
       775,
       { align: 'center', width: 495 }
