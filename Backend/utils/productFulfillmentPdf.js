@@ -196,12 +196,12 @@ export async function streamProductFulfillmentPdf(res, payment) {
 
   doc
     .fillColor('#718096')
-    .fontSize(9)
+    .fontSize(8.5)
     .text(
-      'Science Vision Academy • Back Gate of Holy Cross College, Gandhinagar, Ambikapur • Phone: 9669608490 | 9399248499 • Email: support@sciencevisionacademy.com',
+      'Science Vision Academy • Gandhinagar, Ambikapur • 9669608490 | 9399248499 • support@sciencevisionacademy.com',
       50,
       775,
-      { align: 'center', width: 495 }
+      { align: 'center', width: 495, lineBreak: false }
     );
   doc.end();
   return undefined;
