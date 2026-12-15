@@ -131,7 +131,7 @@ export async function submitEnquiry(req, res) {
   }
 
   const enquiry = EnquiryModel.create(parsed.data);
-  const staffEmail = process.env.STAFF_NOTIFY_EMAIL || 'sciencevisionacademy@gmail.com';
+  const staffEmail = process.env.STAFF_NOTIFY_EMAIL || 'support@sciencevisionacademy.com';
 
   await notifyStaffSafely({
     to: staffEmail,
@@ -163,7 +163,7 @@ export async function registerScholarship(req, res) {
     ...parsed.data,
     examDate: status.examDate,
   });
-  const staffEmail = process.env.STAFF_NOTIFY_EMAIL || 'sciencevisionacademy@gmail.com';
+  const staffEmail = process.env.STAFF_NOTIFY_EMAIL || 'support@sciencevisionacademy.com';
 
   await notifyStaffSafely({
     to: staffEmail,
