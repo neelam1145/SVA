@@ -40,7 +40,7 @@ export async function sendMail({ to, subject, text, html }) {
     testMailObserver({ to, subject, text, html });
   }
   const transporter = getTransporter();
-  const from = process.env.SMTP_FROM || 'Science Vision Academy <no-reply@sciencevisionacademy.in>';
+  const from = process.env.SMTP_FROM || 'Science Vision Academy <support@sciencevisionacademy.com>';
   if (!transporter) {
     if (process.env.NODE_ENV === 'development') {
       if (process.env.DEV_MAIL_LOG_BODY === 'true') {
