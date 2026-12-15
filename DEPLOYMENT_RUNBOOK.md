@@ -18,8 +18,8 @@ Use a current Node 22 LTS patch. Block deployment on failed tests, missed covera
 
 - `NODE_ENV=production`
 - `PORT=5000` (behind HTTPS Nginx/Caddy reverse proxy)
-- `APP_BASE_URL=https://sciencevisionacademy.in`
-- `CORS_ORIGIN=https://sciencevisionacademy.in`
+- `APP_BASE_URL=https://sciencevisionacademy.com`
+- `CORS_ORIGIN=https://sciencevisionacademy.com,https://www.sciencevisionacademy.com`
 - `COOKIE_SECURE=true` (enforced in `middleware/auth.js`)
 - `JWT_SECRET=<random 64-char hex string>` (`openssl rand -hex 32`)
 - `MFA_ENCRYPTION_KEY` is mandatory on staging and production. Generate an independent secret once per environment with `openssl rand -hex 32`. Keep a protected recovery copy separately from the database. Never reuse the JWT secret.
