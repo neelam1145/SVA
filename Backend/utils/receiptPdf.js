@@ -36,7 +36,7 @@ export function generatePaymentReceiptPdf(payment) {
     doc
       .fillColor('#e2e8f0')
       .fontSize(10)
-      .text('Phone: 9669608490 | 9399248499  •  Email: sciencevisionacademy@gmail.com', 50, 80);
+      .text('Phone: 9669608490 | 9399248499  •  Email: support@sciencevisionacademy.com', 50, 80);
 
     // Receipt Title
     doc
