@@ -2156,7 +2156,8 @@ html, body {
     padding: 1.75rem;
     border-radius: 14px;
     box-shadow: 0 4px 18px rgba(10, 36, 99, 0.06);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.25rem;    
+    overflow-wrap: anywhere;
 }
 
 .sva-legal-card h2 {
