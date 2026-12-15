@@ -403,7 +403,7 @@ async function tryAnswerPublicDatabase(message, snapshot, ctx) {
       `**Science Vision Academy — Campus, Contact & Demo Class:**\n` +
       `- **Campus Address:** Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur, Chhattisgarh - **497001** *(Classes also expanding soon to Udaipur)*\n` +
       `- **Admissions & Counselling:** \`9669608490\` | \`9399248499\` | **Faculty:** \`91654 25161\`\n` +
-      `- **Email:** \`sciencevisionacademy@gmail.com\`\n` +
+      `- **Email:** \`support@sciencevisionacademy.com\`\n` +
       `- **Open Hours:** Monday–Sunday, **7:00 AM – 9:00 PM**\n` +
       `- **Free Demo:** Yes! Every student can attend **1 free trial class** before enrolling. Request a callback at [Contact Us](/pages/contact.html).`
     );
