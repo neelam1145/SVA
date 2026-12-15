@@ -81,7 +81,9 @@ export async function deployAndVerify({
         ? (sha.startsWith('sha256:') ? sha : `sha256:${sha}`)
         : deploy.image?.ref?.split('@')[1];
       if (actualDigest !== expectedDigest) {
-        throw new Error(`Render deployment ${deployId} did not resolve to the requested image digest.`);
+        throw new Error(
+          `Render deployment ${deployId} did not resolve to the requested image digest (expected ${expectedDigest}, got ${actualDigest || 'none'}).`
+        );
       }
       const health = await requestJson(fetchImpl, healthUrl, {}, 'Application health');
       if (health.status !== 'ok' || health.db !== 'connected') {
