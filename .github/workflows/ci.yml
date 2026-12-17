@@ -95,6 +95,9 @@ jobs:
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
+          pull: true
+          build-args: |
+            OS_PATCH_DAY=${{ github.run_id }}
           push: false
           load: true
           tags: science-vision-academy:pr-${{ github.event.pull_request.number }}
@@ -156,9 +159,12 @@ jobs:
         with:
           context: .
           platforms: linux/amd64
+          pull: true
           push: true
           provenance: false
           sbom: false
+          build-args: |
+            OS_PATCH_DAY=${{ github.run_id }}
           tags: ${{ steps.meta_tags.outputs.tags }}
           labels: ${{ steps.meta_tags.outputs.labels }}
           cache-from: type=gha
