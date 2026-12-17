@@ -1,4 +1,4 @@
-FROM node:22-slim
+FROM node:26-slim
 
 ARG OS_PATCH_DAY=default
 RUN apt-get update && apt-get full-upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
