@@ -1,6 +1,7 @@
 FROM node:22-slim
 
-RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+ARG OS_PATCH_DAY=default
+RUN apt-get update && apt-get full-upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app/Backend
 
